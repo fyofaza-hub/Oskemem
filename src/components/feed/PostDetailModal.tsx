@@ -184,7 +184,7 @@ export function PostDetailModal({ post, onClose }: PostDetailModalProps) {
                     size="sm"
                     variant="bordered"
                     disabled={!comment.trim()}
-                    className="mr-0.5 h-8 w-8 border-0 bg-accent text-white hover:bg-accent-hover hover:text-white disabled:bg-sunken disabled:text-faint"
+                    className="mr-0.5 h-8 w-8 border-0 bg-accent text-accent-on hover:bg-accent-hover hover:text-accent-on disabled:bg-sunken disabled:text-faint"
                   />
                 }
               />

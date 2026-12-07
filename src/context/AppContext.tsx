@@ -56,18 +56,6 @@ const STATE_VERSION = 3;
  */
 const LEGACY_AUTOLOGIN_MIGRATION_KEY = "oskemen-culture-autologin-migration-v1";
 
-/** Первая загрузка новой сборкой localStorage? (разовое выключение авто-сессии). */
-const isFirstRunAfterLegacyAutologin = (): boolean => {
-  if (typeof window === "undefined") return false;
-  try {
-    const migrated = window.localStorage.getItem(LEGACY_AUTOLOGIN_MIGRATION_KEY);
-    if (!migrated) window.localStorage.setItem(LEGACY_AUTOLOGIN_MIGRATION_KEY, "1");
-    return !migrated;
-  } catch {
-    return false;
-  }
-};
-
 interface Account {
   email: string;
   /** Хэш актуального формата: sha256(salt + пароль). */
@@ -239,7 +227,7 @@ const loadState = (): StoreState => {
     const parsed = JSON.parse(raw) as StoreState;
     if (!parsed || parsed.version !== STATE_VERSION) return createInitialState();
     // Разовая миграция: авто-сессия демо-аккаунта из старых сборок → форма входа.
-    const legacyFirstRun = isFirstRunAfterLegacyAutologin();
+    const legacyFirstRun = !window.localStorage.getItem(LEGACY_AUTOLOGIN_MIGRATION_KEY);
     const storedUserId = parsed.currentUserId ?? null;
     return {
       ...createInitialState(),
@@ -351,6 +339,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      window.localStorage.setItem(LEGACY_AUTOLOGIN_MIGRATION_KEY, "1");
     } catch {
       window.dispatchEvent(new CustomEvent("oskemen:storage-error"));
     }

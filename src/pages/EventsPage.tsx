@@ -123,7 +123,6 @@ export function EventsPage() {
       <PageHeader
         dataTour="events"
         title={tr("Афиша города")}
-        description={tr("События Өскемена на ближайшие недели: вечера в музее, музыка у воды, маркеты и премьеры.")}
         actions={
           <>
             <Button

@@ -78,7 +78,7 @@ export function AppShell() {
         {tr("Перейти к содержимому")}
       </a>
       <Sidebar />
-      <div className="lg:pl-60">
+      <div className="app-safe-x lg:pl-60">
         <Topbar onSearch={openSearch} />
         <main id="main" tabIndex={-1} className="min-h-[calc(100svh-56px)] outline-none lg:min-h-[calc(100svh-64px)]">
           <motion.div

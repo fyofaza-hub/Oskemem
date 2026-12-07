@@ -36,6 +36,7 @@ const RouteBuilderPage = lazy(() =>
 const RouteDetailPage = lazy(() =>
   import("@/pages/RouteDetailPage").then((m) => ({ default: m.RouteDetailPage })),
 );
+const SharedEveningPage = lazy(() => import("@/pages/SharedEveningPage").then((m) => ({ default: m.SharedEveningPage })));
 const RoutesPage = lazy(() => import("@/pages/RoutesPage").then((m) => ({ default: m.RoutesPage })));
 
 /** Обёртка ленивого маршрута: единый fallback для всех страниц. */
@@ -71,6 +72,8 @@ export default function App() {
                     <Route path="map" element={route(<MapPage />)} />
                     <Route path="routes" element={route(<RoutesPage />)} />
                     <Route path="routes/new" element={route(<RouteBuilderPage />)} />
+                    <Route path="routes/together" element={route(<SharedEveningPage />)} />
+                    <Route path="routes/together/:id" element={route(<SharedEveningPage />)} />
                     <Route path="routes/:id" element={route(<RouteDetailPage />)} />
                     <Route path="events" element={route(<EventsPage />)} />
                     <Route path="admin" element={route(<AdminPage />)} />

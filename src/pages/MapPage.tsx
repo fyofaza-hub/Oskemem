@@ -171,7 +171,6 @@ export function MapPage() {
     <div className="page-wrap">
       <PageHeader
         title={tr("Карта города")}
-        description={tr("Все места и маршруты Өскемена на одной карте. Выбирайте точку, чтобы узнать подробнее.")}
         actions={
           <>
             <div className="segmented" role="group" aria-label={tr("Режим карты")}>

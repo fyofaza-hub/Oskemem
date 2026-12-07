@@ -8,11 +8,9 @@ import {
   type ReactNode,
 } from "react";
 
-/** Ваши палитры в духе Bear: одна светлая + четыре «дорогих» тёмных. */
 export type Theme = "light" | "charcoal" | "solarized-dark" | "panic-mode" | "gotham";
 
 const LIGHT_THEME: Theme = "light";
-/** Тема по умолчанию, если сохранённого выбора нет (та же «чистая» тёмная, что была и раньше). */
 const DEFAULT_DARK: Theme = "charcoal";
 
 const DARK_THEMES: readonly Theme[] = ["charcoal", "solarized-dark", "panic-mode", "gotham"];
@@ -21,8 +19,8 @@ export const isDarkTheme = (theme: Theme): boolean => theme !== LIGHT_THEME;
 
 const STORAGE_KEY = "oskemen-theme";
 const THEME_COLORS: Record<Theme, string> = {
-  light: "#F8FAFC",
-  charcoal: "#1C1C1E",
+  light: "#F8F5EC",
+  charcoal: "#112725",
   "solarized-dark": "#002B36",
   "panic-mode": "#12141C",
   gotham: "#0F131A",
@@ -107,8 +105,8 @@ export function useTheme() {
 }
 /** Все темы и их инлайн-палитры для превью в переключателе. */
 export const THEME_SWATCHES: Record<Theme, readonly [string, string, string]> = {
-  light: ["#F8FAFC", "#FFFFFF", "#FF6B35"],
-  charcoal: ["#1C1C1E", "#2C2C2E", "#FF8457"],
+  light: ["#F8F5EC", "#FFFDF7", "#0D6757"],
+  charcoal: ["#112725", "#18312E", "#90E2B9"],
   "solarized-dark": ["#002B36", "#073642", "#F06E32"],
   "panic-mode": ["#12141C", "#1A1D28", "#5CBEFF"],
   gotham: ["#0F131A", "#161B22", "#68A0FF"],

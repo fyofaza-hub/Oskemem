@@ -94,7 +94,7 @@ export function Modal({
   return createPortal(
     <AnimatePresence>
       {open ? (
-        <div className="fixed inset-0 z-[170] flex items-end justify-center sm:items-center sm:p-6">
+        <div className="app-safe-x fixed inset-0 z-[170] flex items-end justify-center sm:items-center sm:p-6">
           <motion.div
             aria-hidden="true"
             className="absolute inset-0 bg-scrim/55 backdrop-blur-[2px]"
@@ -115,7 +115,7 @@ export function Modal({
             exit={{ opacity: 0, y: 16 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className={cn(
-              "relative z-10 flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-3xl border border-line bg-surface/90 backdrop-blur-2xl shadow-raised outline-none sm:max-h-[88vh] sm:rounded-2xl",
+              "relative z-10 flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-3xl pb-[env(safe-area-inset-bottom)] sm:pb-0 border border-line bg-surface/90 backdrop-blur-2xl shadow-raised outline-none sm:max-h-[88vh] sm:rounded-2xl",
               sizes[size],
               panelClassName,
               className,

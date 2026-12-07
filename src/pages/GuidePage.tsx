@@ -159,7 +159,6 @@ export function GuidePage() {
     <div className="page-wrap">
       <PageHeader
         title={tr("Городской гид")}
-        description={tr("Проверенные места Өскемена: музеи и театры, парки, кофейни и точки для долгого вечера.")}
         actions={
           <>
             <ButtonLink to="/map" variant="secondary" size="md" icon="map">
@@ -210,7 +209,7 @@ export function GuidePage() {
             >
               {tr("Фильтры")}
               {activeFilterCount ? (
-                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-[11px] text-white">
+                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-[11px] text-accent-on">
                   {activeFilterCount}
                 </span>
               ) : null}

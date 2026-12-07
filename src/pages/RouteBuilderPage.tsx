@@ -385,7 +385,7 @@ export function RouteBuilderPage() {
                   >
                     <div className="flex items-start gap-2.5 sm:gap-3">
                       <div className="flex w-6 shrink-0 flex-col items-center gap-1 pt-1">
-                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent text-[12px] font-semibold text-white">
+                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent text-[12px] font-semibold text-accent-on">
                           {index + 1}
                         </span>
                         {index < stops.length - 1 ? (

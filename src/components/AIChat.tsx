@@ -297,7 +297,7 @@ function Bubble({ role, content, reduced }: { role: ChatRole; content: string; r
       transition={{ duration: 0.25, ease: EASE }}
       className={cn(
         bubbleBase,
-        role === "user" ? "self-end bg-accent text-white shadow-glow-sm" : "self-start bg-sunken text-fg",
+        role === "user" ? "self-end bg-accent text-accent-on shadow-glow-sm" : "self-start bg-sunken text-fg",
       )}
     >
       {content}
@@ -482,7 +482,7 @@ export function ChatPanel({ chat, onClose }: { chat: AIChatState; onClose?: () =
             onClick={() => chat.send()}
             disabled={!groqConfigured || chat.sending || !chat.draft.trim()}
             aria-label={tr("Отправить сообщение")}
-            className="mb-1 grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-accent text-white transition hover:bg-accent-hover active:scale-95 disabled:pointer-events-none disabled:opacity-40"
+            className="mb-1 grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-accent text-accent-on transition hover:bg-accent-hover active:scale-95 disabled:pointer-events-none disabled:opacity-40"
           >
             <Icon name="send" size={16} />
           </button>

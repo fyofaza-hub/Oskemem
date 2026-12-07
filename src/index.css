@@ -5,50 +5,53 @@
 :root,
 :root[data-theme="light"] {
   color-scheme: light;
-  /* Стальная светлая: аллайский светлый фон, чернильный текст, сигнальный медный акцент */
-  --canvas: 248 250 252;
-  --surface: 255 255 255;
-  --sunken: 239 243 248;
-  --line: 226 232 240;
-  --line-strong: 203 213 225;
-  --fg: 15 23 42;
-  --fg-muted: 71 85 105;
-  --fg-faint: 100 116 139;
-  --accent: 255 107 53;
-  --accent-hover: 230 88 40;
-  --accent-soft: 255 237 229;
-  --accent-ink: 193 74 28;
+  --canvas: 248 245 236;
+  --surface: 255 253 247;
+  --sunken: 239 233 220;
+  --line: 224 217 201;
+  --line-strong: 196 187 168;
+  --fg: 25 47 43;
+  --fg-muted: 70 91 84;
+  --fg-faint: 87 108 98;
+  --accent: 13 103 87;
+  --accent-hover: 11 89 76;
+  --accent-soft: 221 239 226;
+  --accent-ink: 12 100 84;
   --danger: 229 72 77;
   --danger-hover: 209 57 63;
   --danger-soft: 254 240 241;
   --danger-ink: 185 43 48;
-  --scrim: 15 23 42;
-  --route-end: 255 107 53;
+  --scrim: 12 40 37;
+  --route-end: 181 75 58;
   --font-body: "Inter Variable", "Inter", system-ui, sans-serif;
   --font-display: "Onest Variable", "Onest", "Inter Variable", system-ui, sans-serif;
+  --accent-on: 255 255 255;
+  --warm: 198 86 58;
 }
 
-/* Тема «Charcoal» — нейтральный iOS-стиль графита */
+/* Основная тёмная палитра. */
 :root[data-theme="charcoal"] {
   color-scheme: dark;
-  --canvas: 28 28 30;
-  --surface: 44 44 46;
-  --sunken: 58 58 62;
-  --line: 64 64 70;
-  --line-strong: 96 96 104;
-  --fg: 236 238 241;
-  --fg-muted: 170 172 178;
-  --fg-faint: 131 133 140;
-  --accent: 255 132 87;
-  --accent-hover: 255 160 122;
-  --accent-soft: 48 30 24;
-  --accent-ink: 255 172 138;
+  --canvas: 17 39 37;
+  --surface: 24 49 46;
+  --sunken: 31 60 55;
+  --line: 45 73 67;
+  --line-strong: 69 98 89;
+  --fg: 248 243 226;
+  --fg-muted: 190 209 195;
+  --fg-faint: 160 184 171;
+  --accent: 144 226 185;
+  --accent-hover: 172 238 202;
+  --accent-soft: 32 70 59;
+  --accent-ink: 156 231 193;
   --danger: 232 76 80;
   --danger-hover: 248 96 100;
   --danger-soft: 66 26 28;
   --danger-ink: 252 160 160;
-  --scrim: 10 10 12;
-  --route-end: 255 132 87;
+  --scrim: 5 23 22;
+  --route-end: 246 158 129;
+  --accent-on: 11 44 37;
+  --warm: 249 154 121;
 }
 
 /* Тема «Solarized Dark» — глубокий бирюзово-синий сланец с приглушённым тёплым акцентом */
@@ -72,6 +75,7 @@
   --danger-ink: 252 142 140;
   --scrim: 0 20 25;
   --route-end: 240 110 50;
+  --accent-on: 10 22 33;
 }
 
 /* Тема «Panic Mode» — ультра-тёмный сланец, высокий контраст, холодный лёд-акцент */
@@ -95,6 +99,7 @@
   --danger-ink: 252 160 160;
   --scrim: 6 8 12;
   --route-end: 92 190 255;
+  --accent-on: 10 22 33;
 }
 
 /* Тема «Gotham» — полуночный синий ночной город с атмосферным стальным акцентом */
@@ -118,6 +123,7 @@
   --danger-ink: 255 162 162;
   --scrim: 4 6 10;
   --route-end: 104 158 255;
+  --accent-on: 10 22 33;
 }
 
 * {
@@ -134,11 +140,11 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  min-height: 100svh;
   background:
-    radial-gradient(1400px 480px at 75% -12%, rgb(var(--accent) / 0.055), transparent 72%),
-    radial-gradient(900px 360px at 12% -6%, rgb(var(--accent) / 0.035), transparent 70%),
+    radial-gradient(48rem 26rem at 98% 0%, rgb(var(--warm) / 0.14), transparent 90%),
+    radial-gradient(58rem 36rem at 0% 4rem, rgb(var(--accent) / 0.1), transparent 90%),
     rgb(var(--canvas));
-  background-attachment: fixed;
   color: rgb(var(--fg));
   font-family: var(--font-body);
   font-size: 15px;
@@ -154,6 +160,7 @@ body {
   position: relative;
   z-index: 1;
   min-height: 100vh;
+  min-height: 100svh;
 }
 
 h1,
@@ -202,46 +209,115 @@ img {
 
 ::selection {
   background: rgb(var(--accent) / 0.22);
-  color: var(--fg);
+  color: rgb(var(--fg));
 }
 
-/* iOS/Safari на мобильных плохо держит fixed-фон — там пусть просто скроллится */
-@media (max-width: 1024px) {
-  body,
-  :root[data-theme="charcoal"] body,
-  :root[data-theme="solarized-dark"] body,
-  :root[data-theme="panic-mode"] body,
-  :root[data-theme="gotham"] body {
-    background-attachment: scroll;
+.auth-page {
+  position: relative;
+  background: rgb(var(--surface));
+}
+
+.auth-header {
+  --auth-gutter: clamp(0.75rem, 2.5vw, 2.5rem);
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
+  left: max(var(--auth-gutter), env(safe-area-inset-left, 0px));
+  right: max(var(--auth-gutter), env(safe-area-inset-right, 0px));
+  background: rgb(var(--surface) / 0.94);
+  box-shadow: 0 10px 28px -14px rgb(var(--scrim) / 0.46);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.auth-city::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background: linear-gradient(0deg, #092522 0%, rgb(9 37 34 / 0.86) 27%, rgb(9 37 34 / 0.26) 70%, rgb(9 37 34 / 0.17) 100%);
+}
+
+.auth-city::after {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 2.5rem;
+  content: "";
+  background: linear-gradient(
+    var(--auth-fade-direction, to bottom),
+    rgb(var(--surface) / 0),
+    rgb(var(--surface) / 0.1) 33%,
+    rgb(var(--surface) / 0.58) 73%,
+    rgb(var(--surface))
+  );
+}
+
+@media (min-width: 1024px) {
+  .auth-header {
+    top: calc(env(safe-area-inset-top, 0px) + 1.25rem);
+  }
+
+  .auth-city::after {
+    --auth-fade-direction: to right;
+    inset: 0 0 0 auto;
+    width: clamp(5rem, 8vw, 9rem);
+    height: auto;
   }
 }
 
-/* Тёмные темы: верхний градиент «в глубину» — внизу к трону elemetary затемнению */
-:root[data-theme="charcoal"] {
-  --canvas-depth: 14 14 16;
-}
-:root[data-theme="solarized-dark"] {
-  --canvas-depth: 0 30 38;
-}
-:root[data-theme="panic-mode"] {
-  --canvas-depth: 10 11 16;
-}
-:root[data-theme="gotham"] {
-  --canvas-depth: 8 11 15;
+@media (prefers-reduced-motion: no-preference) {
+  .auth-city-copy {
+    animation: auth-city-appear 380ms ease-out;
+  }
 }
 
-/* Тёмный фон: фирменный ореол акцента сверху, холодные синие подсветки по краям
-   и вертикальный уход в «глубину» внизу */
-:root[data-theme="charcoal"] body,
-:root[data-theme="solarized-dark"] body,
-:root[data-theme="panic-mode"] body,
-:root[data-theme="gotham"] body {
-  background:
-    radial-gradient(1100px 480px at 50% -12%, rgb(var(--accent) / 0.09), transparent 70%),
-    radial-gradient(900px 520px at 88% -6%, rgb(59 91 173 / 0.1), transparent 66%),
-    radial-gradient(760px 420px at 4% 12%, rgb(59 91 173 / 0.06), transparent 70%),
-    linear-gradient(180deg, rgb(var(--canvas)) 0%, rgb(var(--canvas-depth)) 100%);
-  background-attachment: fixed;
+@keyframes auth-city-appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.home-hero {
+  background: #112725;
+  box-shadow: 0 24px 56px -36px rgb(var(--scrim) / 0.65);
+}
+
+.home-hero::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(0deg, #0a2624 0%, rgb(10 38 36 / 0.94) 31%, rgb(10 38 36 / 0.27) 75%, rgb(10 38 36 / 0.1));
+}
+
+.home-hero .home-hero-action {
+  border-color: rgb(255 255 255 / 0.36);
+  background: rgb(10 38 36 / 0.64);
+  color: white;
+}
+
+.home-hero .home-hero-action:hover {
+  background: rgb(10 38 36 / 0.9);
+}
+
+@media (min-width: 640px) {
+  .home-hero::after {
+    background: linear-gradient(90deg, #0a2624 0%, rgb(10 38 36 / 0.91) 32%, rgb(10 38 36 / 0.32) 72%, rgb(10 38 36 / 0.12));
+  }
+}
+
+@media (max-width: 1023px) {
+  .app-safe-x {
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  }
+
+  .app-safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  select {
+    font-size: 16px;
+  }
 }
 
 :focus-visible {
@@ -316,7 +392,7 @@ img {
 
   .btn-primary {
     background: linear-gradient(180deg, rgb(var(--accent)), rgb(var(--accent-hover)));
-    @apply text-white hover:brightness-110 active:brightness-100;
+    @apply text-accent-on hover:brightness-110 active:brightness-100;
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 1px 2px rgb(15 23 42 / 0.2);
   }
 
@@ -538,6 +614,7 @@ img {
 }
 
 .route-dots {
+  color: rgb(var(--route-end));
   stroke-dasharray: 2 7;
   animation: dash 2s linear infinite;
 }
@@ -698,85 +775,6 @@ img {
   border-radius: 50%;
   background: rgb(var(--accent));
   box-shadow: 0 0 0 4px rgb(var(--accent) / 0.25);
-}
-
-/* ---------- Aurora-туман в духе Gemini: дрейфующие голубые пятна + фирменный акцент ---------- */
-/* Живёт в index.html как <div class="aurora">, чтобы не зависеть от React-дерева.
-   Анимации только на transform (GPU), при prefers-reduced-motion — статичные пятна. */
-.aurora {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-  --aurora-opacity: 0.9;
-}
-/* Светлая тема: туман бледнее и мягче */
-:root[data-theme="light"] .aurora {
-  --aurora-opacity: 0.4;
-}
-
-.aurora-blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(64px);
-  will-change: transform;
-  opacity: var(--aurora-opacity, 0.9);
-}
-
-.aurora-blob-1 {
-  width: 62vmax;
-  height: 62vmax;
-  left: -22vw;
-  top: -34vh;
-  background: radial-gradient(closest-side, rgb(88 108 245 / 0.28), rgb(59 91 173 / 0.12) 55%, transparent 74%);
-  animation: aurora-drift-a 44s ease-in-out infinite alternate;
-}
-
-.aurora-blob-2 {
-  width: 54vmax;
-  height: 54vmax;
-  right: -18vw;
-  top: -16vh;
-  background: radial-gradient(closest-side, rgb(72 200 255 / 0.2), rgb(34 158 214 / 0.08) 58%, transparent 76%);
-  animation: aurora-drift-b 36s ease-in-out infinite alternate;
-}
-
-.aurora-blob-3 {
-  width: 44vmax;
-  height: 44vmax;
-  left: 24vw;
-  bottom: -28vh;
-  background: radial-gradient(closest-side, rgb(var(--accent) / 0.14), rgb(var(--accent) / 0.05) 52%, transparent 72%);
-  animation: aurora-drift-c 58s ease-in-out infinite alternate;
-}
-
-@media (max-width: 1024px) {
-  .aurora-blob {
-    filter: blur(46px);
-  }
-}
-
-@keyframes aurora-drift-a {
-  from { transform: translate3d(-3%, -5%, 0) scale(1); }
-  50% { transform: translate3d(5%, 3%, 0) scale(1.14); }
-  to { transform: translate3d(2%, 9%, 0) scale(1.04); }
-}
-
-@keyframes aurora-drift-b {
-  from { transform: translate3d(4%, -2%, 0) scale(1.08); }
-  to { transform: translate3d(-5%, 6%, 0) scale(0.96); }
-}
-
-@keyframes aurora-drift-c {
-  from { transform: translate3d(2%, 3%, 0) scale(1); }
-  to { transform: translate3d(-3%, -5%, 0) scale(1.12); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .aurora-blob {
-    animation: none;
-  }
 }
 
 /* ---------- Плавные reveal-анимации контента (data-reveal + IntersectionObserver в AppShell) ---------- */

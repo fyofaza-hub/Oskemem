@@ -91,7 +91,6 @@ export function RoutesPage() {
       <PageHeader
         dataTour="routes"
         title={tr("Маршруты")}
-        description={tr("Готовые сценарии прогулок и вечеров — или собственный маршрут из любимых мест. Порядок и время можно менять.")}
         actions={
           <>
             <ButtonLink to="/routes/new" variant="primary" icon="plus">
@@ -99,6 +98,9 @@ export function RoutesPage() {
             </ButtonLink>
             <ButtonLink to="/plan" variant="secondary" icon="plan">
               {tr("Подобрать вечер")}
+            </ButtonLink>
+            <ButtonLink to="/routes/together" variant="secondary" icon="users">
+              {tr("Собрать вечер с друзьями")}
             </ButtonLink>
           </>
         }

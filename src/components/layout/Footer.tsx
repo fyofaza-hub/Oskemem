@@ -1,19 +1,8 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { photoCredits, unsplashNote } from "@/data/credits";
 import { tr } from "@/i18n/runtime";
-import { Logo } from "@/components/ui/Logo";
 import { Icon } from "@/components/ui/Icon";
 import { Modal } from "@/components/ui/Modal";
-
-const footerLinks = [
-  { label: tr("Куда сходить"), to: "/plan" },
-  { label: tr("Гид"), to: "/guide" },
-  { label: tr("Карта"), to: "/map" },
-  { label: tr("Маршруты"), to: "/routes" },
-  { label: tr("События"), to: "/events" },
-  { label: tr("Лента"), to: "/feed" },
-];
 
 export function Footer() {
   const [creditsOpen, setCreditsOpen] = useState(false);
@@ -21,45 +10,24 @@ export function Footer() {
   return (
     <>
       <footer className="border-t border-line bg-surface">
-        <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-8 px-4 py-10 pb-28 sm:px-6 lg:flex-row lg:items-start lg:justify-between lg:px-8 lg:pb-10">
-          <div className="max-w-sm space-y-3">
-            <Logo />
-            <p className="text-meta leading-relaxed text-muted">
-              {tr("Социальный гид по Өскемену: места, события и маршруты, собранные людьми. Прототип, а не официальный городской сервис.")}
-            </p>
-          </div>
-          <nav aria-label={tr("Разделы сайта")} className="grid grid-cols-2 gap-x-12 gap-y-2.5 text-sm sm:grid-cols-3">
-            {footerLinks.map((link) => (
-              <Link key={link.to} to={link.to} className="text-muted transition-colors hover:text-fg">
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
-
-        <div className="border-t border-line">
-          <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-3 px-4 py-4 text-meta text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-            <p>{tr("© 2026 Oskemen Culture · Өскемен, Казахстан")}</p>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-              <button
-                type="button"
-                onClick={() => setCreditsOpen(true)}
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-fg"
-              >
-                <Icon name="image" size={14} />
-                {tr("Фото и данные")}
-              </button>
-              <a
-                href="https://www.openstreetmap.org/copyright"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-fg"
-              >
-                <Icon name="link" size={14} />
-                OpenStreetMap
-              </a>
-            </div>
-          </div>
+        <div className="mx-auto flex w-full max-w-[1240px] flex-wrap items-center gap-x-5 gap-y-1 px-4 pt-2 pb-[calc(4.5rem_+_env(safe-area-inset-bottom))] text-meta text-muted sm:px-6 lg:px-8 lg:pb-2">
+          <button
+            type="button"
+            onClick={() => setCreditsOpen(true)}
+            className="inline-flex min-h-11 items-center gap-1.5 transition-colors hover:text-fg"
+          >
+            <Icon name="image" size={14} />
+            {tr("Фото и данные")}
+          </button>
+          <a
+            href="https://www.openstreetmap.org/copyright"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-11 items-center gap-1.5 transition-colors hover:text-fg"
+          >
+            <Icon name="link" size={14} />
+            OpenStreetMap
+          </a>
         </div>
       </footer>
 

@@ -36,10 +36,10 @@ export function Topbar({ onSearch }: TopbarProps) {
   const title = section?.label ?? tr("Oskemen Culture");
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-canvas/80 backdrop-blur-xl backdrop-saturate-150">
+    <header className="app-safe-top sticky top-0 z-30 border-b border-line bg-canvas/80 backdrop-blur-xl backdrop-saturate-150">
       <div className="flex h-14 items-center gap-3 px-4 sm:px-6 lg:h-16 lg:px-8">
         <div className="min-w-0 flex-1 lg:flex-none">
-          <h2 className="truncate text-[17px] font-semibold tracking-[-0.01em] text-fg lg:text-base">{title}</h2>
+          <p className="truncate text-[17px] font-semibold tracking-[-0.01em] text-fg lg:text-base">{title}</p>
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5">

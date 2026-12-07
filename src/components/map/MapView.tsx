@@ -273,7 +273,7 @@ export function MapView({
         lineJoin: "round",
       }).addTo(layer);
       L.polyline(points, {
-        color: dark ? "#FF8C61" : "#FF6B35",
+        color: "currentColor",
         weight: 3,
         opacity: 0.95,
         dashArray: "2 8",

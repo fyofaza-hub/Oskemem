@@ -5,6 +5,7 @@ import { useApp } from "@/context/AppContext";
 import { useToast } from "@/context/ToastContext";
 import { useRequireAuth } from "@/hooks/useRequireAuth";
 import { cn, durationLabel, pluralizeStops, shareLink } from "@/lib/utils";
+import { downloadOfflineRoute } from "@/lib/offlineRoute";
 import { tr } from "@/i18n/runtime";
 import { Avatar } from "@/components/ui/Avatar";
 import { Button, ButtonLink, IconButton } from "@/components/ui/Button";
@@ -107,6 +108,19 @@ export function RouteDetailPage() {
     } else if (result === "failed") {
       toast({ title: tr("Не удалось скопировать ссылку"), variant: "error" });
     }
+  };
+
+  const handleDownload = () => {
+    downloadOfflineRoute(route.title, route.stops.map((stop) => {
+      const place = placeMap[stop.placeId];
+      return {
+        name: place?.name ?? tr("Место недоступно"),
+        address: place?.address,
+        addressNote: place?.addressNote,
+        time: stop.time,
+        note: stop.note,
+      };
+    }), route.description);
   };
 
   const handleUseAsBase = () => {
@@ -214,6 +228,15 @@ export function RouteDetailPage() {
             </div>
           </section>
 
+          <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl border border-accent/20 bg-accent-soft p-3 sm:px-4">
+            <ButtonLink to={`/routes/together?from=${encodeURIComponent(route.id)}`} variant="secondary" icon="users">
+              {tr("Обсудить с друзьями")}
+            </ButtonLink>
+            <Button variant="secondary" icon="download" onClick={handleDownload} disabled={!route.stops.length}>
+              {tr("Скачать для офлайна")}
+            </Button>
+          </div>
+
           <section className="card mt-5 overflow-hidden">
             <div className="flex flex-wrap items-end justify-between gap-3 border-b border-line px-5 py-4">
               <div>
@@ -238,7 +261,7 @@ export function RouteDetailPage() {
                           className={cn(
                             "relative z-10 flex h-8 w-8 items-center justify-center rounded-full border text-[13px] font-semibold transition-colors",
                             active
-                              ? "border-accent bg-accent text-white"
+                              ? "border-accent bg-accent text-accent-on"
                               : "border-line bg-surface text-muted hover:border-accent hover:text-accent-ink",
                           )}
                           aria-label={`${tr("Показать на карте")}: ${place.name}`}

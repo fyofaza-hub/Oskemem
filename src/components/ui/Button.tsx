@@ -150,7 +150,7 @@ export function IconButton({
         variant === "bordered" && "icon-btn-bordered",
         variant === "media" && "icon-btn-on-media",
         active && variant === "plain" && "bg-accent-soft text-accent-ink hover:bg-accent-soft hover:text-accent-ink",
-        active && variant === "media" && "bg-accent text-white hover:bg-accent-hover hover:text-white",
+        active && variant === "media" && "bg-accent text-accent-on hover:bg-accent-hover hover:text-accent-on",
         className,
       )}
       {...props}

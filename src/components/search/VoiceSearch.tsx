@@ -196,7 +196,7 @@ export function VoiceSearchModal({ open, onClose }: VoiceSearchModalProps) {
                 aria-label={tr("Нажмите и говорите")}
                 animate={voice.listening ? { scale: [1, 1.07, 1] } : { scale: 1 }}
                 transition={voice.listening ? { duration: 1.1, repeat: Infinity, ease: "easeInOut" } : undefined}
-                className="flex h-20 w-20 items-center justify-center rounded-full bg-accent text-white shadow-raised transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:pointer-events-none disabled:opacity-40"
+                className="flex h-20 w-20 items-center justify-center rounded-full bg-accent text-accent-on shadow-raised transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:pointer-events-none disabled:opacity-40"
               >
                 <Icon name="mic" size={28} />
               </motion.button>

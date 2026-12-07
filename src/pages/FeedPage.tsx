@@ -150,7 +150,6 @@ export function FeedPage() {
     <div className="page-wrap-wide">
       <PageHeader
         title={tr("Лента города")}
-        description={tr("Личные находки жителей: свет, кофе, прогулки и маршруты. Читайте, сохраняйте, делитесь своим.")}
         actions={
           <Button variant="primary" icon="plus" onClick={openCreate}>
             {tr("Поделиться открытием")}

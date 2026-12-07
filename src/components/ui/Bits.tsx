@@ -35,13 +35,13 @@ interface SectionHeadingProps {
 
 export function SectionHeading({ title, description, action, className }: SectionHeadingProps) {
   return (
-    <div className={cn("flex items-end justify-between gap-4", className)}>
+    <div className={cn("flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1", className)}>
       <div className="min-w-0">
         <h2 className="section-title">{title}</h2>
         {description ? <p className="mt-1 text-sm leading-relaxed text-muted">{description}</p> : null}
       </div>
       {action ? (
-        <ButtonLink to={action.to} variant="ghost" size="sm" iconRight="arrowRight" className="hidden sm:inline-flex">
+        <ButtonLink to={action.to} variant="ghost" size="sm" iconRight="arrowRight" className="-mr-2 min-h-11 shrink-0 px-2 sm:min-h-9">
           {action.label}
         </ButtonLink>
       ) : null}

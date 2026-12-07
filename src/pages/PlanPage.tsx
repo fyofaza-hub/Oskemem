@@ -311,7 +311,6 @@ export function PlanPage() {
     <div className="page-wrap">
       <PageHeader
         title={tr("Куда сходить?")}
-        description={tr("Несколько вопросов о компании, бюджете и настроении — и готовый план вечера.")}
         actions={
           step > 0 ? (
             <Button variant="ghost" size="sm" icon="refresh" onClick={resetPlan}>
@@ -350,7 +349,7 @@ export function PlanPage() {
                   className={cn(
                     "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-[13px] font-medium",
                     active
-                      ? "border-accent bg-accent text-white"
+                      ? "border-accent bg-accent text-accent-on"
                       : passed
                         ? "border-accent/30 bg-accent-soft text-accent-ink"
                         : "border-line bg-surface text-faint",
@@ -410,7 +409,7 @@ export function PlanPage() {
                         <span
                           className={cn(
                             "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border",
-                            active ? "border-accent bg-accent text-white" : "border-line-strong",
+                            active ? "border-accent bg-accent text-accent-on" : "border-line-strong",
                           )}
                         >
                           {active ? <Icon name="check" size={12} /> : null}
@@ -462,7 +461,7 @@ export function PlanPage() {
                         <span
                           className={cn(
                             "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border",
-                            active ? "border-accent bg-accent text-white" : "border-line-strong",
+                            active ? "border-accent bg-accent text-accent-on" : "border-line-strong",
                           )}
                         >
                           {active ? <Icon name="check" size={12} /> : null}
@@ -577,7 +576,7 @@ export function PlanPage() {
                             <span className="flex items-center gap-1.5">
                               <span className="truncate text-sm font-medium text-fg">{place.name}</span>
                               {selected ? (
-                                <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-accent text-white">
+                                <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-accent text-accent-on">
                                   <Icon name="check" size={10} />
                                 </span>
                               ) : null}

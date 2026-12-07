@@ -258,7 +258,6 @@ export function NavigationPage() {
 
       <PageHeader
         title={tr("Навигация по сайту")}
-        description={tr("Объяснение каждой кнопки и раздела — так, чтобы было понятно и школьнику, и бабушке.")}
         actions={
           <ButtonLink to="/guide" variant="primary" size="md" icon="guide">
             {tr("Начать с гида")}

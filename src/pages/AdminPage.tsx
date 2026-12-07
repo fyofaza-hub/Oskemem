@@ -776,7 +776,6 @@ export function AdminPage() {
     <div className="page-wrap">
       <PageHeader
         title={tr("Админ-панель")}
-        description={tr("Модерация контента, пользователи и параметры сайта.")}
       />
 
       <div className="mt-5 flex flex-wrap gap-2">
