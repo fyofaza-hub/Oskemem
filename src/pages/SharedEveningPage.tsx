@@ -1,3 +1,4 @@
+import { SearchField } from "@/components/search/SearchField";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useApp } from "@/context/AppContext";
@@ -57,9 +58,9 @@ function CreateEvening() {
         <Icon name="arrowLeft" size={16} /> {tr("К маршрутам")}
       </Link>
       <div className="grid overflow-hidden rounded-3xl border border-line bg-surface lg:grid-cols-2">
-        <div className="relative isolate flex min-h-[210px] items-end bg-[#112725] p-6 sm:p-8">
+        <div className="relative isolate flex min-h-[210px] items-end bg-scrim p-6 sm:p-8">
           <img src="/images/embankment-mobile.webp" alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#092522] via-[#092522]/75 to-transparent" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-scrim via-scrim/75 to-transparent" />
           <h1 className="max-w-[14ch] font-display text-4xl font-semibold text-white sm:text-5xl">
             {tr("Собрать вечер с друзьями")}
           </h1>
@@ -204,8 +205,8 @@ function EveningBoard({ id, partial }: { id: string; partial: boolean }) {
           <h2 className="section-title">{tr("Предложить место")}</h2>
           {limitReached ? <p className="text-sm text-muted">{tr("В плане уже 24 места")}</p> : (
             <>
-              <Input value={query} onChange={(event) => { setQuery(event.target.value); setSelected(""); }}
-                aria-label={tr("Поиск по названию или адресу")} placeholder={tr("Поиск по названию или адресу")} leadingIcon="search" />
+              <SearchField value={query} onChange={(event) => { setQuery(event.target.value); setSelected(""); }}
+                aria-label={tr("Поиск по названию или адресу")} />
               <Select aria-label={tr("Выбрать место")} value={selected} onChange={(event) => setSelected(event.target.value)} required>
                 <option value="">{available.length ? tr("Выбрать место") : tr("Места не найдены")}</option>
                 {available.map((place) => <option key={place.id} value={place.id}>{place.name}</option>)}

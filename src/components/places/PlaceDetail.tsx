@@ -144,7 +144,7 @@ export function PlaceDetail({ place, onClose, onSelectPlace }: PlaceDetailProps)
           <dl className="grid grid-cols-2 gap-x-4 gap-y-4 rounded-2xl border border-line p-4">
             <div>
               <dt className="text-meta text-muted">{tr("Бюджет")}</dt>
-              <dd className="mt-0.5 text-sm font-medium text-fg">{priceLabel(place.priceLevel)}</dd>
+              <dd className="mt-0.5 font-mono text-sm font-medium text-fg">{priceLabel(place.priceLevel)}</dd>
             </div>
             <div>
               <dt className="text-meta text-muted">{tr("Район")}</dt>
@@ -198,9 +198,9 @@ export function PlaceDetail({ place, onClose, onSelectPlace }: PlaceDetailProps)
         </aside>
       </div>
 
-      <div className="grid gap-8 border-t border-line bg-sunken/50 p-5 sm:p-7 md:grid-cols-2">
+      <div className="grid gap-8 bg-sunken/50 p-5 sm:p-7 md:grid-cols-2">
         <section className="min-w-0">
-          <h3 className="font-display text-lg font-semibold text-fg">{tr("В ленте города")}</h3>
+          <h3 className="text-lg font-semibold text-fg">{tr("В ленте города")}</h3>
           {placePosts.length ? (
             <ul className="mt-3 space-y-2">
               {placePosts.slice(0, 2).map((post) => {
@@ -216,7 +216,7 @@ export function PlaceDetail({ place, onClose, onSelectPlace }: PlaceDetailProps)
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-sm font-medium text-fg">{post.title}</span>
                         <span className="block truncate text-meta text-muted">
-                          {author?.name ?? tr("Гость")} · {timeAgo(post.createdAt)}
+                          {author?.name ?? tr("Гость")} · <time dateTime={post.createdAt}>{timeAgo(post.createdAt)}</time>
                         </span>
                       </span>
                       <Icon name="chevronRight" size={15} className="shrink-0 text-faint" />
@@ -236,7 +236,7 @@ export function PlaceDetail({ place, onClose, onSelectPlace }: PlaceDetailProps)
         </section>
 
         <section className="min-w-0">
-          <h3 className="font-display text-lg font-semibold text-fg">{tr("Похожие места")}</h3>
+          <h3 className="text-lg font-semibold text-fg">{tr("Похожие места")}</h3>
           <div className="mt-3 space-y-2">
             {related.map((item) => (
               <PlaceCard key={item.id} place={item} variant="compact" onOpen={(value) => onSelectPlace?.(value)} />

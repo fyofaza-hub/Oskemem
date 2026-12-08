@@ -10,12 +10,14 @@ import { MobileNav } from "@/components/layout/MobileNav";
 import { SearchOverlay } from "@/components/layout/SearchOverlay";
 import { DraftBar } from "@/components/layout/DraftBar";
 import { Footer } from "@/components/layout/Footer";
+import { VoiceSearchModal } from "@/components/search/VoiceSearch";
 
 export function AppShell() {
-  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchMode, setSearchMode] = useState<"text" | "voice" | null>(null);
   const location = useLocation();
-  const openSearch = useCallback(() => setSearchOpen(true), []);
-  const closeSearch = useCallback(() => setSearchOpen(false), []);
+  const openSearch = useCallback(() => setSearchMode("text"), []);
+  const openVoice = useCallback(() => setSearchMode("voice"), []);
+  const closeSearch = useCallback(() => setSearchMode(null), []);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
@@ -62,12 +64,12 @@ export function AppShell() {
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setSearchOpen(true);
+        openSearch();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [openSearch]);
 
   return (
     <div className="min-h-screen">
@@ -79,7 +81,7 @@ export function AppShell() {
       </a>
       <Sidebar />
       <div className="app-safe-x lg:pl-60">
-        <Topbar onSearch={openSearch} />
+        <Topbar onSearch={openSearch} onVoice={openVoice} />
         <main id="main" tabIndex={-1} className="min-h-[calc(100svh-56px)] outline-none lg:min-h-[calc(100svh-64px)]">
           <motion.div
             key={location.pathname}
@@ -94,7 +96,8 @@ export function AppShell() {
       </div>
       <MobileNav />
       <DraftBar />
-      <SearchOverlay open={searchOpen} onClose={closeSearch} />
+      <SearchOverlay open={searchMode === "text"} onClose={closeSearch} onVoice={openVoice} />
+      <VoiceSearchModal open={searchMode === "voice"} onClose={closeSearch} />
       {/* AI-гид: плавающий чат-виджет доступен со всех страниц приложения (кроме входа) */}
       <AIChat />
     </div>

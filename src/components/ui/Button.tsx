@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { Icon, type IconName } from "@/components/ui/Icon";
 
-export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "soft-danger" | "inverse";
+export type ButtonVariant = "primary" | "secondary" | "soft" | "ghost" | "danger" | "soft-danger" | "inverse";
 export type ButtonSize = "sm" | "md" | "lg";
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -15,6 +15,7 @@ const sizeClasses: Record<ButtonSize, string> = {
 const variantClasses: Record<ButtonVariant, string> = {
   primary: "btn-primary",
   secondary: "btn-secondary",
+  soft: "btn-soft",
   ghost: "btn-ghost",
   danger: "btn-danger",
   "soft-danger": "btn-soft-danger",

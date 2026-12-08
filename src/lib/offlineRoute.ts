@@ -32,9 +32,9 @@ export function downloadOfflineRoute(title: string, stops: OfflineStop[], summar
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
   <title>${safeTitle}</title>
   <style>
-    :root { color-scheme: light dark; --bg:#f8f5ec; --panel:#fffdf7; --ink:#192f2b; --accent:#126456; }
+    :root { color-scheme: light dark; --bg:#f6f3ef; --panel:#fffdfa; --ink:#2d221d; --accent:#903d2b; }
     @media (prefers-color-scheme:dark) {
-      :root { --bg:#112725; --panel:#18312e; --ink:#f8f3e2; --accent:#a8edd2; }
+      :root { --bg:#181615; --panel:#25211f; --ink:#f8efe8; --accent:#f1ad84; }
     }
     body { margin:0; font:1rem/1.5 system-ui,sans-serif; background:var(--bg); color:var(--ink); }
     main { max-width:42rem; margin:auto; padding:2rem 1rem; overflow-wrap:anywhere; }

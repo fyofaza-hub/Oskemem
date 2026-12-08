@@ -74,7 +74,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
           ) : null}
         </nav>
 
-        <div className="space-y-2 border-t border-line pt-4">
+        <div className="space-y-2 pt-4">
           <p className="field-label">{tr("Язык интерфейса")}</p>
           <div className="segmented w-full">
             {LANGUAGES.map((item) => (

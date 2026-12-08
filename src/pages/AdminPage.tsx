@@ -1,3 +1,4 @@
+import { SearchField } from "@/components/search/SearchField";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import type { CategoryId, Companion, Place, PlaceInput, Post, PriceLevel, User } from "@/types";
@@ -105,9 +106,8 @@ function AdminPosts({ posts, approvePost, rejectPost, moderatePosts, deletePost,
         ))}
       </div>
 
-      <Input
-        leadingIcon="search"
-        placeholder={tr("Поиск по публикациям")}
+      <SearchField
+        aria-label={tr("Поиск по публикациям")}
         value={query}
         onChange={(event) => onQueryChange(event.target.value)}
       />
@@ -157,7 +157,8 @@ function AdminPosts({ posts, approvePost, rejectPost, moderatePosts, deletePost,
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-medium text-fg">{post.title}</p>
                     <p className="mt-1 text-meta text-muted">
-                      {post.userId} · {categoryMap[post.category].shortLabel} · {new Date(post.createdAt).toLocaleString()}
+                      {post.userId} · {categoryMap[post.category].shortLabel} ·{" "}
+                      <time dateTime={post.createdAt}>{new Date(post.createdAt).toLocaleString()}</time>
                     </p>
                     <p className="mt-2 line-clamp-2 text-sm text-muted">{post.text}</p>
                   </div>
@@ -188,7 +189,7 @@ function AdminPosts({ posts, approvePost, rejectPost, moderatePosts, deletePost,
           })}
         </div>
       ) : (
-        <EmptyState icon="feed" title={tr("Публикаций нет")} description={tr("Новых материалов для модерации нет.")} />
+        <EmptyState icon="feed" title={tr("Публикаций нет")} />
       )}
 
       {/* Превью карточки перед публикацией */}
@@ -199,9 +200,10 @@ function AdminPosts({ posts, approvePost, rejectPost, moderatePosts, deletePost,
               <img src={preview.image} alt="" className="aspect-[16/9] w-full object-cover" />
               <div className="p-4">
                 <p className="text-meta text-muted">
-                  {categoryMap[preview.category].shortLabel} · {new Date(preview.createdAt).toLocaleDateString()}
+                  {categoryMap[preview.category].shortLabel} ·{" "}
+                  <time dateTime={preview.createdAt}>{new Date(preview.createdAt).toLocaleDateString()}</time>
                 </p>
-                <h3 className="mt-1 font-display text-xl font-semibold text-fg">{preview.title}</h3>
+                <h3 className="mt-1 text-xl font-semibold text-fg">{preview.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{preview.text}</p>
               </div>
             </article>
@@ -418,9 +420,8 @@ function AdminPlaces({ places, editPlace, query, onQueryChange }: AdminPlacesPro
 
   return (
     <div className="mt-6 space-y-3">
-      <Input
-        leadingIcon="search"
-        placeholder={tr("Поиск по местам: название, район, адрес")}
+      <SearchField
+        aria-label={tr("Поиск по местам: название, район, адрес")}
         value={query}
         onChange={(event) => onQueryChange(event.target.value)}
       />
@@ -821,9 +822,8 @@ export function AdminPage() {
 
       {tab === "users" ? (
         <div className="mt-6 space-y-3">
-          <Input
-            leadingIcon="search"
-            placeholder={tr("Поиск пользователей")}
+          <SearchField
+            aria-label={tr("Поиск пользователей")}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
@@ -860,7 +860,7 @@ export function AdminPage() {
               ))}
             </div>
           ) : (
-            <EmptyState icon="users" title={tr("Пользователей нет")} description={tr("Список пуст.")} />
+            <EmptyState icon="users" title={tr("Пользователей нет")} />
           )}
         </div>
       ) : null}

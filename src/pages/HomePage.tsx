@@ -5,8 +5,9 @@ import { categories } from "@/data/categories";
 import { useApp } from "@/context/AppContext";
 import { tr } from "@/i18n/runtime";
 import { ButtonLink } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/Bits";
-import { CategoryDot } from "@/components/ui/Category";
+import { CategoryIcon } from "@/components/ui/Category";
 import { PlaceCard } from "@/components/places/PlaceCard";
 import { PlaceDetail } from "@/components/places/PlaceDetail";
 import { PostCard } from "@/components/feed/PostCard";
@@ -19,7 +20,7 @@ const collections = [
   {
     id: "popular",
     label: "Популярное",
-    places: ["place-embankment", "place-history-museum", "place-theatre", "place-qurt-wine"],
+    places: ["place-jambyl-park", "place-history-museum", "place-theatre", "place-coffee-boom"],
   },
   {
     id: "waterfront",
@@ -57,49 +58,57 @@ export function HomePage() {
 
   return (
     <div className="page-wrap">
-      <section
-        data-reveal
-        className="home-hero relative isolate overflow-hidden rounded-3xl border border-line/60"
-      >
-        <picture>
-          <source media="(max-width: 639px)" srcSet="/images/embankment-mobile.webp" />
-          <img
-            src={HERO_IMAGE}
-            alt=""
-            fetchPriority="high"
-            className="absolute inset-0 h-full w-full object-cover object-[60%_48%] sm:object-center"
-          />
-        </picture>
-
-        <div className="relative z-10 flex min-h-[360px] flex-col justify-end gap-3 p-5 sm:min-h-[440px] sm:justify-center sm:gap-4 sm:p-10 lg:min-h-[500px] lg:p-14">
-          <h1 className="max-w-xl font-display text-[clamp(2.35rem,7.5vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.05em] text-white">
+      <section className="home-feature grid items-center gap-2 overflow-hidden rounded-3xl p-2 sm:gap-3 sm:p-3 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+        <div className="min-w-0 px-4 pb-5 pt-6 sm:px-7 sm:py-8 xl:px-10">
+          <h1 className="font-display text-[clamp(2.6rem,5.2vw,5.25rem)] font-semibold leading-[1.03] tracking-[-0.06em] text-fg">
             {tr("Открой свой город")}
           </h1>
-          <p className="max-w-md text-base text-white/90 sm:text-lg">
+          <p className="mt-4 max-w-[30ch] text-[15px] leading-relaxed text-muted sm:text-lg">
             {tr("Места, события и маршруты Өскемена")}
           </p>
-          <div className="mt-2 flex flex-wrap items-center gap-2 sm:mt-4 sm:gap-3" data-tour="plan-cta">
-            <ButtonLink to="/plan" variant="primary" size="lg" icon="plan">
-              {tr("Куда сходить?")}
-            </ButtonLink>
-            <ButtonLink
-              to="/guide"
-              variant="secondary"
-              size="lg"
-              icon="guide"
-              className="home-hero-action"
-            >
+          <div className="mt-6 flex flex-wrap items-center gap-2.5 sm:mt-8" data-tour="plan-cta">
+            <ButtonLink to="/guide" variant="primary" size="md" iconRight="arrowRight" className="px-3 sm:h-12 sm:px-5 sm:text-[15px]">
               {tr("Смотреть места")}
+            </ButtonLink>
+            <ButtonLink to="/plan" variant="secondary" size="md" className="px-3 sm:h-12 sm:px-4 sm:text-[15px]">
+              {tr("Куда сходить?")}
             </ButtonLink>
           </div>
         </div>
+
+        <Link
+          to="/guide?place=place-embankment"
+          aria-label={tr("Открыть карточку набережной")}
+          className="group relative block aspect-[4/3] self-stretch overflow-hidden rounded-[1.125rem] bg-sunken focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:aspect-[5/3] md:aspect-auto md:min-h-[340px] xl:min-h-[410px]"
+        >
+          <picture>
+            <source media="(max-width: 639px)" srcSet="/images/embankment-mobile.webp" />
+            <img
+              src={HERO_IMAGE}
+              alt=""
+              fetchPriority="high"
+              className="absolute inset-0 h-full w-full object-cover object-[50%_58%] motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.025]"
+            />
+          </picture>
+          <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-lg bg-surface px-3 py-2 font-mono text-meta font-medium text-fg sm:bottom-4 sm:left-4">
+            <Icon name="location" size={15} />
+            {tr("Набережная Иртыша")}
+            <Icon name="arrowRight" size={15} className="text-muted transition-transform group-hover:translate-x-0.5" />
+          </span>
+        </Link>
       </section>
 
-      <nav aria-label={tr("Категории")} className="no-scrollbar -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:mt-8 sm:flex-wrap sm:px-0">
+      <nav aria-label={tr("Категории")} className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-7 sm:grid-cols-4 xl:grid-cols-7">
         {categories.map((category) => (
-          <Link key={category.id} to={`/guide?category=${category.id}`} className="chip">
-            <CategoryDot category={category.id} />
-            {category.label}
+          <Link
+            key={category.id}
+            to={`/guide?category=${category.id}`}
+            className="flex min-h-12 items-center gap-2.5 rounded-xl bg-surface px-2.5 py-2 text-sm font-semibold text-fg shadow-card transition-colors hover:bg-accent-soft hover:text-accent-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent xl:px-3"
+          >
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent-soft text-accent-ink">
+              <CategoryIcon category={category.id} size={17} />
+            </span>
+            {category.shortLabel}
           </Link>
         ))}
       </nav>
@@ -117,7 +126,7 @@ export function HomePage() {
             </button>
           ))}
         </div>
-        <div key={collection.id} className="no-scrollbar -mx-4 mt-4 grid snap-x snap-mandatory auto-cols-[minmax(240px,82%)] grid-flow-col gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:auto-cols-auto sm:grid-flow-row sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+        <div key={collection.id} className="place-grid home-place-grid no-scrollbar -mx-4 mt-4 snap-x snap-mandatory overflow-x-auto px-4 pb-2 sm:mx-0 sm:overflow-visible sm:px-0">
           {featured.map((place) => (
             <div key={place.id} className="min-w-0 snap-start scroll-ml-4">
               <PlaceCard place={place} onOpen={setSelectedPlace} />
@@ -141,33 +150,19 @@ export function HomePage() {
           title={tr("Ближайшие события")}
           action={{ label: tr("Вся афиша"), to: "/events" }}
         />
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          {homeEvents.map((event) => <EventCard key={event.id} event={event} onOpen={setSelectedEvent} variant="row" />)}
+        <div className="place-grid mt-6">
+          {homeEvents.map((event) => <EventCard key={event.id} event={event} onOpen={setSelectedEvent} />)}
         </div>
       </section>
 
-      <section data-reveal className="mt-10 grid gap-8 sm:mt-14 lg:grid-cols-[1.2fr_0.8fr] lg:gap-10">
-        <div className="min-w-0">
-          <SectionHeading
-            title={tr("Из ленты")}
-            action={{ label: tr("Вся лента"), to: "/feed" }}
-          />
-          <div className="mt-6 space-y-3">
-            {homePosts.map((post) => <PostCard key={post.id} post={post} onOpen={setSelectedPost} variant="compact" />)}
-          </div>
+      <section data-reveal className="mt-10 sm:mt-14">
+        <SectionHeading
+          title={tr("Из ленты")}
+          action={{ label: tr("Вся лента"), to: "/feed" }}
+        />
+        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {homePosts.map((post) => <PostCard key={post.id} post={post} onOpen={setSelectedPost} />)}
         </div>
-
-        <aside className="flex min-w-0 flex-col justify-center gap-5 rounded-3xl bg-accent-soft p-5 sm:p-7">
-          <h2 className="section-title">{tr("Поделитесь находкой")}</h2>
-          <div className="flex flex-wrap gap-2">
-            <ButtonLink to="/feed?create=1" variant="primary" icon="plus">
-              {tr("Написать пост")}
-            </ButtonLink>
-            <ButtonLink to="/map?add=1" variant="secondary" icon="location">
-              {tr("Добавить место")}
-            </ButtonLink>
-          </div>
-        </aside>
       </section>
 
       <PlaceDetail place={selectedPlace} onClose={() => setSelectedPlace(null)} onSelectPlace={setSelectedPlace} />

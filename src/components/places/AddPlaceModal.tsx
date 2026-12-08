@@ -325,7 +325,7 @@ export function AddPlaceModal({ open, onClose, onCreated, initialCoords }: AddPl
                   title={option.hint}
                   onClick={() => setPriceLevel(option.value)}
                   className={cn(
-                    "h-10 rounded-xl border text-sm font-medium transition-colors",
+                    "h-10 rounded-xl border font-mono text-sm font-medium transition-colors",
                     priceLevel === option.value
                       ? "border-accent bg-accent-soft text-accent-ink"
                       : "border-line bg-surface text-muted hover:border-line-strong hover:text-fg",

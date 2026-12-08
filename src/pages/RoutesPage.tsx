@@ -1,15 +1,16 @@
+import { SearchField } from "@/components/search/SearchField";
 import { useMemo, useState } from "react";
 import type { CategoryId } from "@/types";
 import { categories } from "@/data/categories";
 import { useApp } from "@/context/AppContext";
 import { useDelayedReady } from "@/hooks/useDelayedReady";
-import { normalize, pluralizeRoutes, pluralizeStops } from "@/lib/utils";
+import { normalize, pluralizeStops } from "@/lib/utils";
 import { tr } from "@/i18n/runtime";
 import { CategoryFilter } from "@/components/places/CategoryFilter";
 import { RouteCard, RouteCardSkeleton } from "@/components/routes/RouteCard";
 import { Button, ButtonLink, IconButton } from "@/components/ui/Button";
 import { EmptyState, PageHeader } from "@/components/ui/Bits";
-import { Input, Select } from "@/components/ui/Field";
+import { Select } from "@/components/ui/Field";
 import { Icon } from "@/components/ui/Icon";
 
 type RouteFilter = "all" | "mine" | "saved";
@@ -75,7 +76,6 @@ export function RoutesPage() {
   }, [routes, category, filter, savedRouteIds, currentUser?.id, query, sort]);
 
   const customCount = routes.filter((route) => !route.demo).length;
-  const totalStops = routes.reduce((total, route) => total + route.stops.length, 0);
   const activeFilterCount =
     (query ? 1 : 0) + (category !== "all" ? 1 : 0) + (filter !== "all" ? 1 : 0);
 
@@ -106,18 +106,6 @@ export function RoutesPage() {
         }
       />
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
-        <span className="inline-flex items-center gap-1.5">
-          <Icon name="routes" size={15} /> {pluralizeRoutes(routes.length)}
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <Icon name="location" size={15} /> {pluralizeStops(totalStops)}
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <Icon name="bookmark" size={15} /> {savedRouteIds.length} {tr("сохранено")}
-        </span>
-      </div>
-
       {draft && draft.stops.length ? (
         <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-accent/25 bg-accent-soft p-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
@@ -139,11 +127,9 @@ export function RoutesPage() {
 
       <section data-reveal className="card mt-6 p-3.5 sm:p-4" aria-label={tr("Поиск и фильтры")}>
         <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
-          <Input
+          <SearchField
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder={tr("Найти маршрут по названию или настроению…")}
-            leadingIcon="search"
             aria-label={tr("Поиск маршрутов")}
             wrapperClassName="flex-1"
             trailing={
@@ -188,7 +174,7 @@ export function RoutesPage() {
             </Select>
           </div>
         </div>
-        <div className="mt-3 border-t border-line pt-3">
+        <div className="mt-3 pt-3">
           <CategoryFilter value={category} onChange={setCategory} counts={counts} />
         </div>
       </section>
@@ -256,35 +242,6 @@ export function RoutesPage() {
         )}
       </div>
 
-      <section data-reveal className="mt-10 grid gap-6 rounded-2xl border border-line bg-surface p-5 sm:p-7 lg:grid-cols-[1fr_auto] lg:items-center">
-        <div>
-          <h2 className="font-display text-xl font-semibold tracking-[-0.015em] text-fg sm:text-2xl">
-            {tr("Два места — уже маршрут")}
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-            {tr("Добавляйте точки из гида или карты, переставляйте остановки и указывайте время. Сохранённый маршрут появится в профиле и получит ссылку, которой можно поделиться.")}
-          </p>
-          <ButtonLink to="/routes/new" variant="primary" size="sm" icon="plus" className="mt-4">
-            {tr("Открыть конструктор")}
-          </ButtonLink>
-        </div>
-        <div className="grid gap-2 sm:grid-cols-3 lg:w-[420px]">
-          {[
-            { icon: "guide" as const, text: tr("выберите места") },
-            { icon: "clock" as const, text: tr("расставьте время") },
-            { icon: "share" as const, text: tr("поделитесь") },
-          ].map((step, index) => (
-            <div key={step.text} className="rounded-xl bg-sunken p-3">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-surface text-accent-ink">
-                <Icon name={step.icon} size={16} />
-              </span>
-              <p className="mt-2 text-meta font-medium text-fg">
-                {index + 1}. {step.text}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
     </div>
   );
 }

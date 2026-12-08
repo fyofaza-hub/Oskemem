@@ -1,3 +1,4 @@
+import { SearchField } from "@/components/search/SearchField";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import type { CategoryId, Companion, Place } from "@/types";
@@ -11,9 +12,9 @@ import { Button, ButtonLink, IconButton } from "@/components/ui/Button";
 import { EmptyState, PageHeader } from "@/components/ui/Bits";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Modal } from "@/components/ui/Modal";
-import { Input } from "@/components/ui/Field";
 import { TimeField } from "@/components/ui/TimeField";
 import { MapView } from "@/components/map/MapView";
+import { RoutePlaceTabs, type RoutePlaceTab } from "@/components/routes/RoutePlaceTabs";
 
 const steps: Array<{ label: string; icon: IconName }> = [
   { label: tr("Компания"), icon: "users" },
@@ -44,7 +45,31 @@ const budgetIcons: Record<(typeof budgetOptions)[number]["id"], IconName> = {
 
 type BudgetId = (typeof budgetOptions)[number]["id"];
 
+interface PlanSelection {
+  step: number;
+  companion: Companion | null;
+  budget: BudgetId | null;
+  interests: CategoryId[];
+  selectedIds: string[];
+  initialFavorites: string[];
+}
+
+function readSelection(key: string): PlanSelection | null {
+  try {
+    const raw = window.localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
 export function PlanPage() {
+  const { currentUser } = useApp();
+  const storageKey = `oskemen-plan-selection-v1:${currentUser?.id ?? "guest"}`;
+  return <PlanWizard key={storageKey} storageKey={storageKey} />;
+}
+
+function PlanWizard({ storageKey }: { storageKey: string }) {
   const {
     currentUser,
     draft,
@@ -61,29 +86,44 @@ export function PlanPage() {
   } = useApp();
   const { toast } = useToast();
   const navigate = useNavigate();
-  const [step, setStep] = useState(0);
-  const [companion, setCompanion] = useState<Companion | null>(null);
-  const [budget, setBudget] = useState<BudgetId | null>(null);
+  const [storedSelection] = useState(() => readSelection(storageKey));
+  const [step, setStep] = useState(storedSelection?.step ?? 0);
+  const [companion, setCompanion] = useState<Companion | null>(storedSelection?.companion ?? null);
+  const [budget, setBudget] = useState<BudgetId | null>(storedSelection?.budget ?? null);
   const [interests, setInterests] = useState<CategoryId[]>(
-    currentUser?.interests?.length ? [currentUser.interests[0]] : ["food"],
+    storedSelection?.interests ?? (currentUser?.interests?.length ? [currentUser.interests[0]] : ["food"]),
   );
-  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [selectedIds, setSelectedIds] = useState<string[]>(storedSelection?.selectedIds ?? []);
+  const [placeTab, setPlaceTab] = useState<RoutePlaceTab>("all");
   const [placeSearch, setPlaceSearch] = useState("");
   const [selectionError, setSelectionError] = useState(false);
   const [replaceOpen, setReplaceOpen] = useState(false);
-  const [inspirationLoading, setInspirationLoading] = useState(false);
   const [savedRouteId, setSavedRouteId] = useState<string | null>(null);
-  const initialFavoritesRef = useRef<string[]>(favorites);
+  const initialFavoritesRef = useRef<string[]>(storedSelection?.initialFavorites ?? favorites);
 
   useEffect(() => {
-    if (step !== 2) return;
-    setInspirationLoading(true);
-    const timeout = window.setTimeout(() => setInspirationLoading(false), 420);
-    return () => window.clearTimeout(timeout);
-  }, [step, interests, budget]);
+    try {
+      if (step === 3 || !selectedIds.length) {
+        window.localStorage.removeItem(storageKey);
+      } else {
+        const selection: PlanSelection = {
+          step,
+          companion,
+          budget,
+          interests,
+          selectedIds,
+          initialFavorites: initialFavoritesRef.current,
+        };
+        window.localStorage.setItem(storageKey, JSON.stringify(selection));
+      }
+    } catch {
+      // The selection still works in memory when browser storage is unavailable.
+    }
+  }, [storageKey, step, companion, budget, interests, selectedIds]);
 
   const recommendations = useMemo(() => {
-    if (!companion || !interests.length) return [];
+    if (!companion) return [];
+    const categoryIds = interests.length ? interests : categories.map(({ id }) => id);
     const budgetOk = (place: Place) =>
       budget === "free"
         ? place.priceLevel === 0
@@ -93,16 +133,16 @@ export function PlanPage() {
     const matching = places.filter(
       (place) =>
         place.companions.includes(companion) &&
-        interests.includes(place.category) &&
+        categoryIds.includes(place.category) &&
         budgetOk(place),
     );
-    const byCategory = new Map<CategoryId, Place[]>(interests.map((id) => [id, []]));
+    const byCategory = new Map<CategoryId, Place[]>(categoryIds.map((id) => [id, []]));
     matching.forEach((place) => byCategory.get(place.category)?.push(place));
 
     const balanced: Place[] = [];
     for (let index = 0; ; index += 1) {
       let added = false;
-      for (const categoryId of interests) {
+      for (const categoryId of categoryIds) {
         const place = byCategory.get(categoryId)?.[index];
         if (!place) continue;
         balanced.push(place);
@@ -113,20 +153,7 @@ export function PlanPage() {
     return balanced;
   }, [companion, budget, interests, places]);
 
-  useEffect(() => {
-    setSelectedIds((prev) =>
-      prev.filter((id) => {
-        const place = placeMap[id];
-        if (!place) return false;
-        if (!interests.includes(place.category)) return false;
-        if (budget === "free" && place.priceLevel !== 0) return false;
-        if (budget === "moderate" && place.priceLevel > 2) return false;
-        return true;
-      }),
-    );
-  }, [budget, interests, placeMap]);
-
-  const filteredRecommendations = useMemo(() => {
+  const matchingRecommendations = useMemo(() => {
     const query = placeSearch.trim().toLowerCase();
     if (!query) return recommendations;
     return recommendations.filter((place) =>
@@ -136,7 +163,13 @@ export function PlanPage() {
     );
   }, [recommendations, placeSearch]);
 
+  const selectedPlaceIds = new Set(selectedIds);
+  const filteredRecommendations = matchingRecommendations.filter((place) => !selectedPlaceIds.has(place.id));
   const selectedPlaces = selectedIds.map((id) => placeMap[id]).filter(Boolean);
+  const selectedCount = selectedPlaces.length;
+  const selectedCategories = new Set(selectedPlaces.map((place) => place.category));
+  const activeTab = placeTab === "all" || selectedCategories.has(placeTab) ? placeTab : "all";
+  const visibleSelectedPlaces = activeTab === "all" ? selectedPlaces : selectedPlaces.filter((place) => place.category === activeTab);
   const draftStops = draft
     ? draft.stops
         .map((stop) => ({ stop, place: placeMap[stop.placeId] }))
@@ -153,25 +186,12 @@ export function PlanPage() {
     : tr("любое настроение");
 
   const toggleInterest = (categoryId: CategoryId) => {
-    if (interests.includes(categoryId)) {
-      if (interests.length === 1) {
-        toast({
-          title: tr("Оставьте хотя бы один раздел"),
-          description: tr("Сначала добавьте другой, затем уберите этот."),
-          variant: "info",
-        });
-        return;
-      }
-      setInterests(interests.filter((id) => id !== categoryId));
-      return;
-    }
-    setInterests([...interests, categoryId]);
+    setInterests((prev) => prev.includes(categoryId)
+      ? prev.filter((id) => id !== categoryId)
+      : [...prev, categoryId]);
   };
 
-  const allInterestsSelected = interests.length === categories.length;
-  const toggleAllInterests = () => {
-    setInterests(allInterestsSelected ? [categories[0].id] : categories.map((category) => category.id));
-  };
+  const allInterestsSelected = !interests.length || interests.length === categories.length;
 
   const togglePlace = (place: Place) => {
     const exists = selectedIds.includes(place.id);
@@ -190,20 +210,22 @@ export function PlanPage() {
   const canGoNext = () => {
     if (step === 0) return Boolean(companion);
     if (step === 1) return Boolean(budget);
-    if (step === 2) return interests.length > 0 && selectedIds.length >= 2;
+    if (step === 2) return selectedCount >= 2;
     return true;
   };
 
   const buildRoute = () => {
-    startDraft(selectedIds, {
+    if (selectedCount < 2) return;
+    const routeCategories = [...selectedCategories].map((id) => categoryMap[id].shortLabel).join(" · ");
+    startDraft(selectedPlaces.map(({ id }) => id), {
       title: tr("Вечер, собранный по настроению"),
-      description: `${companionLabel} · ${budgetLabel}. ${interestsLabel}.`,
+      description: `${companionLabel} · ${routeCategories}.`,
     });
     setStep(3);
     setReplaceOpen(false);
     toast({
       title: tr("Маршрут собран"),
-      description: `${pluralizeStops(selectedIds.length)} · ${tr("проверьте порядок и время.")}`,
+      description: `${pluralizeStops(selectedCount)} · ${tr("проверьте порядок и время.")}`,
       variant: "success",
     });
   };
@@ -215,16 +237,12 @@ export function PlanPage() {
       } else if (step === 1) {
         toast({ title: tr("Выберите бюджет"), variant: "info" });
       } else if (step === 2) {
-        if (!interests.length) {
-          toast({ title: tr("Выберите хотя бы одно настроение"), variant: "info" });
-        } else {
-          setSelectionError(true);
-          toast({
-            title: tr("Нужно минимум два места"),
-            description: tr("Выберите две или больше точек — из них получится маршрут."),
-            variant: "info",
-          });
-        }
+        setSelectionError(true);
+        toast({
+          title: tr("Нужно минимум два места"),
+          description: tr("Выберите две или больше точек — из них получится маршрут."),
+          variant: "info",
+        });
       }
       return;
     }
@@ -301,8 +319,11 @@ export function PlanPage() {
     setCompanion(null);
     setBudget(null);
     setSelectedIds([]);
+    setPlaceTab("all");
+    setPlaceSearch("");
     setSelectionError(false);
     setSavedRouteId(null);
+    initialFavoritesRef.current = favorites;
     setInterests(currentUser?.interests?.length ? [currentUser.interests[0]] : ["food"]);
     toast({ title: tr("Новый подбор"), description: tr("Начнём сначала."), variant: "info" });
   };
@@ -372,9 +393,6 @@ export function PlanPage() {
                 <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-fg sm:text-[28px]">
                   {tr("С кем хотите провести этот день?")}
                 </h2>
-                <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
-                  {tr("От компании зависит темп и формат. Выберите один вариант — потом всё можно изменить.")}
-                </p>
 
                 <div className="mt-6 grid gap-3 sm:grid-cols-2">
                   {companionOptions.map((option) => {
@@ -480,19 +498,16 @@ export function PlanPage() {
                     <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-fg sm:text-[28px]">
                       {tr("Что хочется почувствовать?")}
                     </h2>
-                    <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
-                      {tr("Выберите настроения и отметьте места, которые откликаются. Они станут основой маршрута.")}
-                    </p>
                   </div>
-                  <span className={cn("badge", selectedIds.length >= 2 && "badge-accent")}>
-                    {tr("Выбрано")} {selectedIds.length} · {tr("минимум 2")}
+                  <span className={cn("badge", selectedCount >= 2 && "badge-accent")} aria-live="polite">
+                    {tr("Выбрано")} {selectedCount} · {tr("минимум 2")}
                   </span>
                 </div>
 
                 <div className="mt-5 flex flex-wrap gap-2">
                   <button
                     type="button"
-                    onClick={toggleAllInterests}
+                    onClick={() => setInterests(categories.map(({ id }) => id))}
                     aria-pressed={allInterestsSelected}
                     className={cn("chip", allInterestsSelected && "chip-active")}
                   >
@@ -518,87 +533,61 @@ export function PlanPage() {
                   })}
                 </div>
 
-                <div className="mt-7 flex items-center justify-between gap-3">
-                  <h3 className="font-display text-lg font-semibold text-fg">
-                    {tr("Подходящие места")}
-                  </h3>
-                  <span className="text-sm text-muted">
-                    {companionLabel} · {budgetLabel}
-                  </span>
-                </div>
+                {selectedPlaces.length ? (
+                  <section className="mt-5 space-y-3 rounded-xl bg-sunken/50 p-3 sm:p-4">
+                    <h3 className="text-sm font-semibold text-fg">{tr("Выбранные места")}</h3>
+                    <RoutePlaceTabs available={selectedCategories} value={activeTab} onChange={setPlaceTab} panelId="plan-places" />
+                    <div role="tabpanel" id="plan-places" aria-labelledby={`plan-places-${activeTab}`} tabIndex={0} className="rounded-lg">
+                      <ul className="space-y-1">
+                        {visibleSelectedPlaces.map((place) => (
+                          <li key={place.id} className="flex items-center gap-2.5 rounded-lg bg-surface p-2">
+                            <img src={place.image} alt="" className="h-8 w-8 shrink-0 rounded-lg object-cover" />
+                            <span className="min-w-0 flex-1 truncate text-sm text-fg">{place.name}</span>
+                            <IconButton icon="close" label={`${tr("Удалить точку")}: ${place.name}`} size="sm" onClick={() => togglePlace(place)} />
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </section>
+                ) : null}
+
+                <h3 className="mt-7 text-lg font-semibold text-fg">{tr("Подходящие места")}</h3>
 
                 <div className="mt-4">
-                  <Input
-                    leadingIcon="search"
-                    placeholder={tr("Найти место, район, кофе, музей…")}
+                  <SearchField
+                    aria-label={tr("Поиск мест")}
                     value={placeSearch}
                     onChange={(event) => setPlaceSearch(event.target.value)}
                   />
                 </div>
 
-                {inspirationLoading ? (
-                  <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-                    {Array.from({ length: 4 }).map((_, index) => (
-                      <div key={index} className="flex items-center gap-3 rounded-xl border border-line p-2.5">
-                        <div className="skeleton h-16 w-16 shrink-0" />
-                        <div className="flex-1 space-y-2">
-                          <div className="skeleton h-3.5 w-3/4" />
-                          <div className="skeleton h-3 w-1/2" />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                ) : filteredRecommendations.length ? (
+                {filteredRecommendations.length ? (
                   <div className="mt-3 max-h-[420px] overflow-y-auto pr-1">
                     <div className="grid gap-2.5 sm:grid-cols-2">
-                      {filteredRecommendations.map((place) => {
-                      const selected = selectedIds.includes(place.id);
-                      return (
+                      {filteredRecommendations.map((place) => (
                         <button
                           key={place.id}
                           type="button"
                           onClick={() => togglePlace(place)}
-                          aria-pressed={selected}
-                          className={cn(
-                            "flex items-center gap-3 rounded-xl border p-2.5 text-left transition-colors",
-                            selected
-                              ? "border-accent bg-accent-soft"
-                              : "border-line bg-surface hover:border-line-strong hover:bg-sunken",
-                          )}
+                          className="flex min-w-0 items-center gap-3 rounded-xl border border-line bg-surface p-2.5 text-left transition-colors hover:border-line-strong hover:bg-sunken"
                         >
-                          <img
-                            src={place.image}
-                            alt=""
-                            className="h-16 w-16 shrink-0 rounded-lg object-cover"
-                            loading="lazy"
-                          />
+                          <img src={place.image} alt="" className="h-12 w-12 shrink-0 rounded-lg object-cover" loading="lazy" />
                           <span className="min-w-0 flex-1">
-                            <span className="flex items-center gap-1.5">
-                              <span className="truncate text-sm font-medium text-fg">{place.name}</span>
-                              {selected ? (
-                                <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-accent text-accent-on">
-                                  <Icon name="check" size={10} />
-                                </span>
-                              ) : null}
-                            </span>
+                            <span className="block truncate text-sm font-medium text-fg">{place.name}</span>
                             <span className="mt-1 block truncate text-meta text-muted">
                               {categoryMap[place.category].shortLabel} · {place.district}
                             </span>
-                            <span className="mt-0.5 block text-meta text-faint">
-                              {place.priceLevel === 0 ? tr("Бесплатно") : tr("по бюджету")}
-                            </span>
                           </span>
+                          <Icon name="plus" size={16} className="shrink-0 text-accent-ink" />
                         </button>
-                      );
-                    })}
+                      ))}
                     </div>
                   </div>
                 ) : recommendations.length ? (
                   <div className="mt-4">
                     <EmptyState
                       icon="search"
-                      title={tr("Ничего не найдено")}
-                      description={tr("Попробуйте другой запрос или сбросьте фильтр.")}
+                      title={matchingRecommendations.length ? tr("Все подходящие места уже выбраны") : tr("Ничего не найдено")}
                     />
                   </div>
                 ) : (
@@ -616,18 +605,14 @@ export function PlanPage() {
                   </div>
                 )}
 
-                {selectionError && selectedIds.length < 2 ? (
+                {selectionError && selectedCount < 2 ? (
                   <p
                     role="alert"
                     className="mt-4 rounded-xl border border-danger/20 bg-danger-soft px-4 py-3 text-sm text-danger-ink"
                   >
-                    {tr("Нужно выбрать минимум два места — сейчас отмечено")} {selectedIds.length}.
+                    {tr("Нужно выбрать минимум два места — сейчас отмечено")} {selectedCount}.
                   </p>
-                ) : (
-                  <p className="mt-4 text-meta text-muted">
-                    {tr("Подбор строится по реальным местам гида. Время и расстояние будут ориентировочными.")}
-                  </p>
-                )}
+                ) : null}
               </div>
             ) : null}
 
@@ -646,7 +631,7 @@ export function PlanPage() {
 
                   <div className="mt-6 rounded-2xl border border-line bg-sunken/60 p-4 sm:p-5">
                     <p className="text-meta text-muted">{tr("Ваш маршрут")}</p>
-                    <h3 className="mt-1 font-display text-xl font-semibold text-fg">{savedRoute.title}</h3>
+                    <h3 className="mt-1 text-xl font-semibold text-fg">{savedRoute.title}</h3>
                     <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
                       <span className="inline-flex items-center gap-1.5">
                         <Icon name="routes" size={15} /> {pluralizeStops(savedRoute.stops.length)}
@@ -690,9 +675,6 @@ export function PlanPage() {
                   <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-fg sm:text-[28px]">
                     {tr("Ваш вечер, по порядку")}
                   </h2>
-                  <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
-                    {tr("Порядок и время можно изменить. Название увидит тот, кому вы отправите ссылку.")}
-                  </p>
 
                   <div className="mt-5">
                     <label className="field-label" htmlFor="plan-route-title">
@@ -717,9 +699,6 @@ export function PlanPage() {
                                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-accent-soft text-meta font-semibold text-accent-ink">
                                   {index + 1}
                                 </span>
-                                {index < draftStops.length - 1 ? (
-                                  <span className="w-px flex-1 border-l border-dashed border-line-strong" />
-                                ) : null}
                               </div>
                               <div className="mb-2 flex min-w-0 flex-1 flex-wrap items-center gap-2 rounded-xl border border-line bg-surface p-2.5 sm:flex-nowrap">
                                 <img
@@ -802,7 +781,7 @@ export function PlanPage() {
                         className="h-[240px]"
                         showLocate={false}
                       />
-                      <div className="flex items-center justify-between border-t border-line px-3 py-2 text-meta text-muted">
+                      <div className="flex items-center justify-between px-3 py-2 text-meta text-muted">
                         <span>{pluralizeStops(draftStops.length)}</span>
                         <span>≈ {cartesianRoute(draftPoints)} {tr("км")}</span>
                       </div>
@@ -825,7 +804,7 @@ export function PlanPage() {
             ) : null}
 
             {step < 3 ? (
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-3 pt-5">
                 <Button
                   variant="ghost"
                   icon="arrowLeft"
@@ -871,35 +850,11 @@ export function PlanPage() {
                   <dt className="text-meta text-muted">{tr("Интересы")}</dt>
                   <dd className="mt-0.5 text-sm font-medium leading-relaxed text-fg">{interestsLabel}</dd>
                 </div>
-                <div className="flex items-center justify-between border-t border-line pt-3">
+                <div className="flex items-center justify-between pt-3">
                   <dt className="text-sm text-muted">{tr("Выбрано мест")}</dt>
-                  <dd className="font-display text-xl font-semibold text-fg">{selectedIds.length}</dd>
+                  <dd className="font-mono text-xl font-medium text-fg">{selectedCount}</dd>
                 </div>
               </dl>
-              {selectedPlaces.length ? (
-                <ul className="mt-4 space-y-2 border-t border-line pt-4">
-                  {selectedPlaces.slice(0, 4).map((place) => (
-                    <li key={place.id} className="flex items-center gap-2.5">
-                      <img src={place.image} alt="" className="h-8 w-8 rounded-lg object-cover" />
-                      <span className="min-w-0 flex-1 truncate text-sm text-fg">{place.name}</span>
-                      <Icon name="check" size={14} className="text-accent-ink" />
-                    </li>
-                  ))}
-                  {selectedPlaces.length > 4 ? (
-                    <li className="text-meta text-muted">+{selectedPlaces.length - 4}</li>
-                  ) : null}
-                </ul>
-              ) : null}
-            </div>
-
-            <div className="rounded-2xl bg-sunken p-5">
-              <Icon name="info" size={18} className="text-accent-ink" />
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                {tr("Все места отмечены в OpenStreetMap. Время и дистанция ориентировочные — проверяйте информацию перед выходом.")}
-              </p>
-              <ButtonLink to="/guide" variant="ghost" size="sm" iconRight="arrowRight" className="mt-3 -ml-2">
-                {tr("Открыть гид")}
-              </ButtonLink>
             </div>
           </div>
         </aside>

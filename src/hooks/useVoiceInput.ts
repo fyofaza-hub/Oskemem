@@ -74,16 +74,21 @@ export function useVoiceInput(onTranscript?: (transcript: string) => void): Voic
     onTranscriptRef.current = onTranscript;
   });
 
-  useEffect(
-    () => () => {
-      try {
-        recognitionRef.current?.abort();
-      } catch {
-        /* recognition уже освобождён */
-      }
-    },
-    [],
-  );
+  const abortRecognition = useCallback(() => {
+    const recognition = recognitionRef.current;
+    if (!recognition) return;
+    recognitionRef.current = null;
+    recognition.onresult = null;
+    recognition.onerror = null;
+    recognition.onend = null;
+    try {
+      recognition.abort();
+    } catch {
+      /* recognition уже освобождён */
+    }
+  }, []);
+
+  useEffect(() => abortRecognition, [abortRecognition]);
 
   const stop = useCallback(() => {
     try {
@@ -94,19 +99,17 @@ export function useVoiceInput(onTranscript?: (transcript: string) => void): Voic
   }, []);
 
   const reset = useCallback(() => {
+    abortRecognition();
+    setListening(false);
     setFinalText("");
     setInterimText("");
     setError(null);
-  }, []);
+  }, [abortRecognition]);
 
   const start = useCallback(() => {
     const Ctor = getRecognitionCtor();
     if (!Ctor) return;
-    try {
-      recognitionRef.current?.abort();
-    } catch {
-      /* прошлый recognition уже освобождён */
-    }
+    abortRecognition();
     setError(null);
     setFinalText("");
     setInterimText("");
@@ -153,7 +156,7 @@ export function useVoiceInput(onTranscript?: (transcript: string) => void): Voic
       setListening(false);
       setError("unknown");
     }
-  }, []);
+  }, [abortRecognition]);
 
   return { supported: isVoiceInputSupported(), listening, finalText, interimText, error, start, stop, reset };
 }

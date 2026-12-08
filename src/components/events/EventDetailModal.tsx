@@ -85,8 +85,8 @@ export function EventDetailModal({ event, onClose }: EventDetailModalProps) {
       <div className="grid gap-8 p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="min-w-0 space-y-5">
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl bg-accent-soft text-accent-ink">
-              <span className="font-display text-2xl font-semibold leading-none">{date.day}</span>
+            <div className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl bg-accent-soft font-mono text-accent-ink">
+              <span className="text-2xl font-medium leading-none">{date.day}</span>
               <span className="mt-1 text-[12px] font-medium leading-none">{date.month}</span>
             </div>
             <div className="min-w-0 flex-1">
@@ -104,7 +104,7 @@ export function EventDetailModal({ event, onClose }: EventDetailModalProps) {
               <Icon name="calendarDays" size={18} className="mt-0.5 shrink-0 text-muted" />
               <div>
                 <dt className="text-meta text-muted">{tr("Дата")}</dt>
-                <dd className="mt-0.5 text-sm font-medium text-fg">
+                <dd className="mt-0.5 font-mono text-sm font-medium text-fg">
                   {formatDate(event.dateISO, { day: "numeric", month: "long", weekday: "long" })}
                 </dd>
               </div>
@@ -113,14 +113,14 @@ export function EventDetailModal({ event, onClose }: EventDetailModalProps) {
               <Icon name="clock" size={18} className="mt-0.5 shrink-0 text-muted" />
               <div>
                 <dt className="text-meta text-muted">{tr("Время")}</dt>
-                <dd className="mt-0.5 text-sm font-medium text-fg">{formatEventRange(event.dateISO, event.endTime)}</dd>
+                <dd className="mt-0.5 font-mono text-sm font-medium text-fg">{formatEventRange(event.dateISO, event.endTime)}</dd>
               </div>
             </div>
             <div className="flex gap-3">
               <Icon name="ticket" size={18} className="mt-0.5 shrink-0 text-muted" />
               <div>
                 <dt className="text-meta text-muted">{tr("Условия")}</dt>
-                <dd className="mt-0.5 text-sm font-medium text-fg">{event.priceLabel}</dd>
+                <dd className="mt-0.5 font-mono text-sm font-medium text-fg">{event.priceLabel}</dd>
               </div>
             </div>
           </dl>

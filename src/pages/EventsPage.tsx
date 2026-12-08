@@ -1,3 +1,4 @@
+import { SearchField } from "@/components/search/SearchField";
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import type { CategoryId, CityEvent } from "@/types";
@@ -18,7 +19,6 @@ import { EventCard, EventCardSkeleton } from "@/components/events/EventCard";
 import { EventDetailModal } from "@/components/events/EventDetailModal";
 import { Button, ButtonLink, IconButton } from "@/components/ui/Button";
 import { EmptyState, PageHeader } from "@/components/ui/Bits";
-import { Input } from "@/components/ui/Field";
 import { Icon } from "@/components/ui/Icon";
 
 type TimeFilter = "all" | "week" | "weekend" | "free";
@@ -141,30 +141,13 @@ export function EventsPage() {
         }
       />
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
-        <span className="inline-flex items-center gap-1.5">
-          <Icon name="events" size={15} /> {pluralizeEvents(events.length)}
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <Icon name="location" size={15} /> {new Set(events.map((event) => event.placeId)).size} {tr("мест")}
-        </span>
-        {nextEvent ? (
-          <span className="inline-flex items-center gap-1.5">
-            <Icon name="clock" size={15} /> {tr("Ближайшее")}:{" "}
-            {formatDate(nextEvent.dateISO, { day: "numeric", month: "long" })}
-          </span>
-        ) : null}
-      </div>
-
       <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
         <div className="min-w-0">
           <section className="card p-3.5 sm:p-4" aria-label={tr("Поиск и фильтры")}>
             <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
-              <Input
+              <SearchField
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder={tr("Найти событие или место…")}
-                leadingIcon="search"
                 aria-label={tr("Поиск событий")}
                 wrapperClassName="flex-1"
                 trailing={
@@ -197,7 +180,7 @@ export function EventsPage() {
               </div>
             </div>
 
-            <div className="mt-3 border-t border-line pt-3">
+            <div className="mt-3 pt-3">
               <CategoryFilter value={category} onChange={setCategory} counts={counts} />
             </div>
           </section>
@@ -208,7 +191,7 @@ export function EventsPage() {
                 <>
                   {pluralizeEvents(filtered.length)}
                   {" · "}
-                  <span className="text-fg">
+                  <span className="font-mono text-fg">
                     {formatDate(filtered[0].dateISO, { day: "numeric", month: "long" })}
                     {filtered.length > 1
                       ? ` — ${formatDate(filtered[filtered.length - 1].dateISO, {
@@ -226,11 +209,7 @@ export function EventsPage() {
               <Button variant="ghost" size="sm" icon="refresh" onClick={resetFilters}>
                 {tr("Сбросить фильтры")}
               </Button>
-            ) : (
-              <span className="inline-flex items-center gap-1.5 text-meta text-faint">
-                <Icon name="info" size={14} /> {tr("Условия уточняйте у организатора")}
-              </span>
-            )}
+            ) : null}
           </div>
 
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -262,7 +241,7 @@ export function EventsPage() {
         <aside className="hidden min-w-0 space-y-4 xl:block">
           {nextEvent ? (
             <div className="card overflow-hidden">
-              <div className="relative aspect-[16/9] overflow-hidden bg-sunken">
+              <div className="card-media">
                 <img src={nextEvent.image} alt="" className="h-full w-full object-cover" loading="lazy" />
                 <span className="badge absolute left-3 top-3 bg-surface/95 text-fg shadow-card">
                   <Icon name="calendarDays" size={14} />
@@ -270,7 +249,7 @@ export function EventsPage() {
                 </span>
               </div>
               <div className="p-4">
-                <p className="text-meta text-muted">
+                <p className="font-mono text-meta text-muted">
                   {formatDate(nextEvent.dateISO, { day: "numeric", month: "long" })} ·{" "}
                   {formatEventRange(nextEvent.dateISO, nextEvent.endTime)}
                 </p>
@@ -288,37 +267,6 @@ export function EventsPage() {
             </div>
           ) : null}
 
-          <div className="card p-5">
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-fg">{tr("Как читать афишу")}</h2>
-              <Icon name="info" size={17} className="text-faint" />
-            </div>
-            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-muted">
-              <li className="flex gap-2.5">
-                <Icon name="calendarDays" size={16} className="mt-0.5 shrink-0 text-accent-ink" />
-                {tr("Даты рассчитываются от текущего дня, чтобы список не устаревал.")}
-              </li>
-              <li className="flex gap-2.5">
-                <Icon name="ticket" size={16} className="mt-0.5 shrink-0 text-accent-ink" />
-                {tr("Программу, время и условия проверяйте у организатора.")}
-              </li>
-              <li className="flex gap-2.5">
-                <Icon name="download" size={16} className="mt-0.5 shrink-0 text-accent-ink" />
-                {tr("Сохранённое событие можно добавить в календарь файлом .ics.")}
-              </li>
-            </ul>
-          </div>
-
-          <div className="rounded-2xl bg-sunken p-5">
-            <Icon name="plan" size={19} className="text-accent-ink" />
-            <h2 className="mt-3 font-display text-lg font-semibold text-fg">{tr("Не хочется выбирать?")}</h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted">
-              {tr("Ответьте на несколько вопросов — соберём маршрут на вечер.")}
-            </p>
-            <ButtonLink to="/plan" variant="primary" size="sm" fullWidth className="mt-4">
-              {tr("Подобрать вечер")}
-            </ButtonLink>
-          </div>
         </aside>
       </div>
 

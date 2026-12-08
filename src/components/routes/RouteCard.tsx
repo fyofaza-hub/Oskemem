@@ -45,7 +45,7 @@ export function RouteCard({ route, variant = "default" }: RouteCardProps) {
 
   if (variant === "compact") {
     return (
-      <article className="card group relative flex items-center gap-3 p-3 transition-colors hover:border-line-strong">
+      <article className="card card-interactive relative flex items-center gap-3 p-3">
         <Link
           to={`/routes/${route.id}`}
           className="absolute inset-0 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
@@ -54,7 +54,7 @@ export function RouteCard({ route, variant = "default" }: RouteCardProps) {
         <img src={route.cover} alt="" className="pointer-events-none h-16 w-20 shrink-0 rounded-xl object-cover" loading="lazy" />
         <div className="pointer-events-none min-w-0 flex-1">
           <p className="truncate text-sm font-semibold text-fg">{route.title}</p>
-          <p className="mt-0.5 truncate text-meta text-muted">
+          <p className="mt-0.5 truncate font-mono text-meta text-muted">
             {pluralizeStops(route.stops.length)} · {durationLabel(route.durationMin)}
           </p>
           <p className="mt-0.5 truncate text-meta text-muted">{author?.name ?? tr("Городской маршрут")}</p>
@@ -68,23 +68,23 @@ export function RouteCard({ route, variant = "default" }: RouteCardProps) {
     <article className="card card-interactive group relative flex h-full flex-col overflow-hidden">
       <Link
         to={`/routes/${route.id}`}
-        className="absolute inset-0 z-0 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="absolute inset-0 z-0 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
         aria-label={tr("Открыть маршрут") + ": " + route.title}
       />
-      <div className="pointer-events-none relative aspect-[16/10] overflow-hidden bg-sunken">
+      <div className="card-media pointer-events-none">
         <img
           src={route.cover}
           alt=""
-          className="h-full w-full object-cover transition-transform duration-700 ease-smooth group-hover:scale-[1.03]"
+          className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]"
           loading="lazy"
         />
       </div>
 
-      <div className="pointer-events-none relative z-0 flex flex-1 flex-col gap-2 p-4">
-        <h3 className="font-display text-[17px] font-semibold leading-snug tracking-[-0.01em] text-fg">{route.title}</h3>
+      <div className="card-body pointer-events-none relative z-0">
+        <h3 className="card-title">{route.title}</h3>
         <p className="line-clamp-2 text-sm leading-relaxed text-muted">{route.description}</p>
 
-        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-meta text-muted">
+        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-meta text-muted">
           <span className="inline-flex items-center gap-1.5">
             <Icon name="clock" size={14} />
             {durationLabel(route.durationMin)}
@@ -99,7 +99,7 @@ export function RouteCard({ route, variant = "default" }: RouteCardProps) {
           </span>
         </div>
 
-        <div className="mt-auto flex items-center justify-between gap-2 border-t border-line pt-3">
+        <div className="mt-auto flex items-center justify-between gap-2 pt-3">
           <div className="flex min-w-0 items-center gap-2 text-meta text-muted">
             <Avatar user={author} size="xs" />
             <span className="truncate">{author?.name ?? tr("Городской автор")}</span>
@@ -114,7 +114,7 @@ export function RouteCard({ route, variant = "default" }: RouteCardProps) {
 export function RouteCardSkeleton() {
   return (
     <div className="card overflow-hidden">
-      <div className="skeleton aspect-[16/10] rounded-none" />
+      <div className="card-media skeleton rounded-xl" />
       <div className="space-y-3 p-4">
         <div className="skeleton h-4 w-4/5" />
         <div className="skeleton h-3 w-full" />

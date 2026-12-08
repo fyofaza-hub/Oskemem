@@ -31,7 +31,7 @@ export function Logo({ compact = false, className, linkTo = "/" }: LogoProps) {
     >
       <LogoMark size={32} />
       {!compact ? (
-        <span className="truncate font-display text-[15px] font-semibold leading-none tracking-[-0.01em] text-fg">
+        <span className="truncate text-[15px] font-semibold leading-none tracking-[-0.01em] text-fg">
           Oskemen <span className="font-medium text-muted">Culture</span>
         </span>
       ) : null}

@@ -1,6 +1,5 @@
 /**
- * Переключатель тем в духе Bear: аккуратный поповер со списком палитр
- * (светлая + Charcoal / Solarized Dark / Panic Mode / Gotham).
+ * Переключатель светлой и графитовой тем.
  * Доступность: role="menu", menuitemradio, Escape и клик вне панели закрывают.
  */
 
@@ -23,9 +22,6 @@ export interface ThemeOption {
 export const THEME_OPTIONS: ThemeOption[] = [
   { id: "light", label: tr("Светлая"), icon: "sun" },
   { id: "charcoal", label: "Charcoal", icon: "moon" },
-  { id: "solarized-dark", label: "Solarized Dark", icon: "moon" },
-  { id: "panic-mode", label: "Panic Mode", icon: "moon" },
-  { id: "gotham", label: "Gotham", icon: "moon" },
 ];
 
 interface ThemeSwatchesProps {

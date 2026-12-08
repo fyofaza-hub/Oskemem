@@ -25,16 +25,6 @@ export function CategoryIcon({
   return <Icon name={categoryIconNames[category]} size={size} className={className} />;
 }
 
-export function CategoryDot({ category, className }: { category: CategoryId; className?: string }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={cn("inline-block h-1.5 w-1.5 shrink-0 rounded-full", className)}
-      style={{ backgroundColor: categoryMap[category].accent }}
-    />
-  );
-}
-
 export function CategoryLabel({ category, className }: { category: CategoryId; className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-1.5 text-meta text-muted", className)}>

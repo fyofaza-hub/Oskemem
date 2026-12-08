@@ -51,7 +51,7 @@ export function MobileNav() {
   return (
     <>
       <nav
-        className="app-safe-x fixed inset-x-0 bottom-0 z-50 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
+        className="app-safe-x fixed inset-x-0 bottom-0 z-50 bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
         aria-label={tr("Мобильная навигация")}
       >
         <ul className="flex h-16 items-stretch">

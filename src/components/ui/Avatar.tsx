@@ -22,7 +22,7 @@ export function Avatar({ user, size = "md", className }: AvatarProps) {
   return (
     <span
       className={cn(
-        "relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden rounded-full font-display font-semibold text-white",
+        "relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden rounded-full font-semibold text-white",
         // Гарантированный непрозрачный фон + оттенённая круглая кайма:
         // аватар никогда не «просвечивает» и не выглядит плоским.
         "bg-sunken shadow-inner ring-1 ring-line",

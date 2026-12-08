@@ -1,3 +1,4 @@
+import { SearchField } from "@/components/search/SearchField";
 import { useEffect, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -8,9 +9,9 @@ import { matchPlaces, type VoiceMatchResult, type VoiceMatchReason } from "@/lib
 import { useVoiceInput, type VoiceErrorCode } from "@/hooks/useVoiceInput";
 import { categoryMap } from "@/data/categories";
 import { Modal } from "@/components/ui/Modal";
-import { Button, ButtonLink, IconButton } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Field";
+import { Button, IconButton } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
+import { cn } from "@/lib/utils";
 
 const errorMessages: Record<VoiceErrorCode, string> = {
   "not-allowed": tr("Нет доступа к микрофону. Разрешите его в настройках браузера и попробуйте снова."),
@@ -32,7 +33,7 @@ const reasonLabels: Record<VoiceMatchReason, string> = {
  * Слушает запрос словами («кофе на двоих», «музей с ребёнком») и
  * подбирает место по совпадению с запросом и интересам профиля.
  */
-export function VoiceSearchButton({ className }: { className?: string }) {
+export function VoiceSearchButton({ onClick, className }: { onClick?: () => void; className?: string }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -40,11 +41,10 @@ export function VoiceSearchButton({ className }: { className?: string }) {
       <IconButton
         icon="mic"
         label={tr("Голосовой подбор места")}
-        variant="bordered"
-        className={className}
-        onClick={() => setOpen(true)}
+        className={cn("h-11 w-11 border border-control bg-accent-soft text-accent-ink hover:border-accent hover:bg-accent hover:text-accent-on", className)}
+        onClick={onClick ?? (() => setOpen(true))}
       />
-      <VoiceSearchModal open={open} onClose={() => setOpen(false)} />
+      {!onClick ? <VoiceSearchModal open={open} onClose={() => setOpen(false)} /> : null}
     </>
   );
 }
@@ -64,14 +64,14 @@ export function VoiceSearchModal({ open, onClose }: VoiceSearchModalProps) {
     track("voice_match", { matched: !match.fallback, places_count: places.length });
     setResult(match);
   });
+  const { reset: resetVoice } = voice;
 
   useEffect(() => {
     if (open) return;
     setResult(null);
     setTextQuery("");
-    voice.reset();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
+    resetVoice();
+  }, [open, resetVoice]);
 
   const go = (path: string) => {
     onClose();
@@ -81,7 +81,7 @@ export function VoiceSearchModal({ open, onClose }: VoiceSearchModalProps) {
   const matchByText = () => {
     const query = textQuery.trim();
     if (!query) return;
-    voice.stop();
+    resetVoice();
     const match = matchPlaces(query, places, currentUser?.interests ?? []);
     track("voice_match", { matched: !match.fallback, places_count: places.length });
     setResult(match);
@@ -100,7 +100,6 @@ export function VoiceSearchModal({ open, onClose }: VoiceSearchModalProps) {
       open={open}
       onClose={onClose}
       title={tr("Голосовой подбор места")}
-      description={tr("Скажите, чего хочется: «кофе на двоих», «музей с ребёнком», «прогулка на закате»…")}
       size="md"
     >
       <div className="p-4 sm:p-5">
@@ -134,7 +133,7 @@ export function VoiceSearchModal({ open, onClose }: VoiceSearchModalProps) {
               <div className="p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <h3 className="font-display text-lg font-semibold text-fg">{best.place.name}</h3>
+                    <h3 className="text-lg font-semibold text-fg">{best.place.name}</h3>
                     <p className="mt-0.5 text-meta text-muted">
                       {categoryMap[best.place.category].shortLabel} · {best.place.address}
                     </p>
@@ -151,8 +150,7 @@ export function VoiceSearchModal({ open, onClose }: VoiceSearchModalProps) {
                     icon="refresh"
                     onClick={() => {
                       setResult(null);
-                      voice.reset();
-                      voice.start();
+                      resetVoice();
                     }}
                   >
                     {tr("Спросить ещё раз")}
@@ -192,7 +190,7 @@ export function VoiceSearchModal({ open, onClose }: VoiceSearchModalProps) {
               <motion.button
                 type="button"
                 onClick={() => voice.start()}
-                disabled={!voice.supported}
+                disabled={!voice.supported || voice.listening}
                 aria-label={tr("Нажмите и говорите")}
                 animate={voice.listening ? { scale: [1, 1.07, 1] } : { scale: 1 }}
                 transition={voice.listening ? { duration: 1.1, repeat: Infinity, ease: "easeInOut" } : undefined}
@@ -201,14 +199,10 @@ export function VoiceSearchModal({ open, onClose }: VoiceSearchModalProps) {
                 <Icon name="mic" size={28} />
               </motion.button>
 
-              <p className="mt-4 text-sm font-medium text-fg">
+              <p className="mt-4 text-center text-sm font-medium text-fg" role="status">
                 {voice.listening ? tr("Слушаю…") : tr("Нажмите на микрофон и скажите, куда хочется")}
               </p>
-              <p className="mt-1 min-h-5 text-center text-meta text-muted">
-                {voice.interimText || (
-                  voice.listening ? tr("Говорите — я слушаю ваш запрос") : voice.supported ? tr("Одна фраза — например, «парк для прогулки с ребёнком»") : tr("Распознавание речи недоступно")
-                )}
-              </p>
+              {voice.interimText ? <p className="mt-1 text-center text-meta text-muted">{voice.interimText}</p> : null}
 
               {voice.error ? (
                 <div
@@ -226,14 +220,12 @@ export function VoiceSearchModal({ open, onClose }: VoiceSearchModalProps) {
               ) : null}
             </div>
 
-            <div className="border-t border-line pt-4">
+            <div>
               <p className="field-label">{tr("Или опишите запрос текстом")}</p>
               <form className="flex gap-2" onSubmit={handleTextSubmit}>
-                <Input
+                <SearchField
                   value={textQuery}
                   onChange={(event) => setTextQuery(event.target.value)}
-                  placeholder={tr("Например: тихая кофейня на двоих")}
-                  leadingIcon="search"
                   wrapperClassName="flex-1"
                   aria-label={tr("Запрос текстом")}
                 />

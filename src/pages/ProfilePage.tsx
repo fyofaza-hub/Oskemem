@@ -134,9 +134,6 @@ export function ProfilePage() {
             <h1 className="mt-5 font-display text-2xl font-semibold tracking-[-0.02em] text-fg sm:text-3xl">
               {tr("Войдите, чтобы собрать свой город")}
             </h1>
-            <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-muted">
-              {tr("Избранные места, сохранённые маршруты, комментарии и публикации привязаны к аккаунту в этом браузере. Вход занимает одно нажатие.")}
-            </p>
             <div className="mt-6 flex flex-wrap justify-center gap-2">
               <ButtonLink to="/auth?from=/profile" variant="primary" icon="user">
                 {tr("Войти в аккаунт")}
@@ -183,58 +180,34 @@ export function ProfilePage() {
     }
   };
 
-  const tabCount = (id: ProfileTab) =>
-    id === "posts"
-      ? myPosts.length
-      : id === "routes"
-        ? myRoutes.length
-        : id === "favorites"
-          ? favorites.length
-          : id === "saved"
-            ? savedTotal
-            : undefined;
-
   return (
     <div className="page-wrap">
       <section className="card overflow-hidden">
-        <div className="relative h-28 overflow-hidden bg-sunken sm:h-36">
-          <img src="/images/panorama.webp" alt="" className="h-full w-full object-cover opacity-60" />
-          <div className="absolute inset-0 bg-gradient-to-t from-surface via-surface/25 to-transparent" />
-          <div className="absolute right-3 top-3 flex items-center gap-2">
-            <span className="badge bg-surface/95 text-fg shadow-card">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-              {tr("профиль сообщества")}
-            </span>
-            <Button variant="secondary" size="sm" icon="edit" onClick={() => setTab("settings")}>
-              {tr("Редактировать")}
-            </Button>
-          </div>
+        <div className="h-28 bg-sunken sm:h-36">
+          <img src="/images/panorama.webp" alt="" className="h-full w-full object-cover object-[50%_37%]" />
         </div>
 
         <div className="relative px-5 pb-5 sm:px-7 sm:pb-6">
-          <div className="-mt-11 flex flex-col gap-4 sm:-mt-14 sm:flex-row sm:items-end sm:justify-between">
-            <div className="flex items-end gap-4">
-              <div className="relative">
-                <Avatar
-                  user={{ ...currentUser, avatar, avatarColor }}
-                  size="2xl"
-                  className="border-4 border-surface shadow-card"
-                />
-                <span className="absolute bottom-1 right-1 h-3.5 w-3.5 rounded-full border-2 border-surface bg-accent" />
-              </div>
-              <div className="min-w-0 pb-1">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex min-w-0 items-start gap-4">
+              <Avatar
+                user={{ ...currentUser, avatar, avatarColor }}
+                size="2xl"
+                className="-mt-10 border-4 border-surface sm:-mt-12"
+              />
+              <div className="min-w-0 pt-3">
                 <h1 className="truncate font-display text-[24px] font-semibold leading-tight tracking-[-0.02em] text-fg sm:text-[30px]">
                   {currentUser.name}
                 </h1>
                 <p className="mt-1 text-sm text-muted">@{currentUser.username}</p>
               </div>
             </div>
-            <div className="flex flex-wrap gap-2 sm:pb-1">
+            <div className="flex shrink-0 flex-wrap gap-2 sm:pb-1">
               <ButtonLink to="/routes/new" variant="primary" size="sm" icon="plus">
                 {tr("Новый маршрут")}
               </ButtonLink>
-              <Button variant="secondary" size="sm" icon="settings" onClick={() => setTab("settings")}>
-                {tr("Настройки")}
+              <Button variant="secondary" size="sm" icon="edit" onClick={() => setTab("settings")}>
+                {tr("Редактировать")}
               </Button>
             </div>
           </div>
@@ -246,25 +219,25 @@ export function ProfilePage() {
             </span>
             <span className="flex items-center gap-1.5">
               <Icon name="calendarDays" size={14} />
-              {formatJoinedDate(currentUser.joinedAt)}
+              <time dateTime={currentUser.joinedAt}>{formatJoinedDate(currentUser.joinedAt)}</time>
             </span>
             {currentUser.interests.length ? (
               <span className="flex items-center gap-1.5">
                 <Icon name="heart" size={14} />
-                {currentUser.interests.map((id) => categoryMap[id].shortLabel).join(" · ")}
+                {currentUser.interests.map((id) => categoryMap[id].shortLabel).join(", ")}
               </span>
             ) : null}
           </div>
 
-          <div className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4">
+          <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {[
               { value: myPosts.length, label: tr("публикаций") },
               { value: myRoutes.length, label: tr("маршрутов") },
               { value: favorites.length, label: tr("в избранном") },
               { value: savedTotal, label: tr("сохранено") },
             ].map((stat) => (
-              <div key={stat.label} className="bg-surface px-4 py-3">
-                <p className="font-display text-xl font-semibold text-fg">{stat.value}</p>
+              <div key={stat.label} className="rounded-xl bg-sunken px-4 py-3">
+                <p className="font-mono text-xl font-medium text-fg">{stat.value}</p>
                 <p className="mt-0.5 text-meta text-muted">{stat.label}</p>
               </div>
             ))}
@@ -273,9 +246,8 @@ export function ProfilePage() {
       </section>
 
       <div className="card mt-5 overflow-hidden">
-        <div className="no-scrollbar flex overflow-x-auto border-b border-line" role="tablist" aria-label={tr("Разделы профиля")}>
+        <div className="no-scrollbar flex gap-1 overflow-x-auto px-3 pt-3 sm:px-5" role="tablist" aria-label={tr("Разделы профиля")}>
           {tabs.map((tab) => {
-            const count = tabCount(tab.id);
             const active = activeTab === tab.id;
             return (
               <button
@@ -284,18 +256,12 @@ export function ProfilePage() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setTab(tab.id)}
-                className={`relative flex h-12 shrink-0 items-center gap-2 px-4 text-sm font-medium transition-colors sm:px-5 ${
-                  active ? "text-fg" : "text-muted hover:text-fg"
+                className={`flex h-11 shrink-0 items-center gap-2 rounded-xl px-3.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent ${
+                  active ? "bg-accent-soft font-semibold text-accent-ink ring-1 ring-inset ring-accent/60" : "text-muted hover:bg-sunken hover:text-fg"
                 }`}
               >
                 <Icon name={tab.icon} size={16} />
                 {tab.label}
-                {count !== undefined ? (
-                  <span className={active ? "text-meta text-accent-ink" : "text-meta text-faint"}>{count}</span>
-                ) : null}
-                {active ? (
-                  <span className="absolute inset-x-4 bottom-0 h-0.5 rounded-full bg-accent" />
-                ) : null}
               </button>
             );
           })}
@@ -313,7 +279,6 @@ export function ProfilePage() {
               <EmptyState
                 icon="edit"
                 title={tr("Здесь будут ваши публикации")}
-                description={tr("Расскажите об одном месте так, как умеете только вы. Публикация появится в ленте, здесь и в избранном читателей.")}
                 action={
                   <ButtonLink to="/feed?create=1" variant="primary" icon="plus">
                     {tr("Создать публикацию")}
@@ -334,7 +299,6 @@ export function ProfilePage() {
               <EmptyState
                 icon="routes"
                 title={tr("Маршруты пока не собраны")}
-                description={tr("Добавьте два места, расставьте порядок и время. Мы сохраним маршрут, покажем его на карте и дадим ссылку.")}
                 action={
                   <ButtonLink to="/routes/new" variant="primary" icon="plus">
                     {tr("Собрать маршрут")}
@@ -355,7 +319,7 @@ export function ProfilePage() {
                     {tr("Показать на карте")}
                   </ButtonLink>
                 </div>
-                <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                <div className="place-grid">
                   {favoritePlaces.map((place) => (
                     <PlaceCard key={place.id} place={place} onOpen={setSelectedPlace} />
                   ))}
@@ -380,7 +344,7 @@ export function ProfilePage() {
               <div className="space-y-8">
                 {savedPosts.length ? (
                   <section>
-                    <div className="mb-3 flex items-center justify-between border-b border-line pb-2">
+                    <div className="mb-3 flex items-center justify-between pb-2">
                       <p className="flex items-center gap-2 text-sm font-medium text-fg">
                         <Icon name="bookmark" size={15} className="text-accent-ink" />
                         {tr("Публикации")}
@@ -400,7 +364,7 @@ export function ProfilePage() {
 
                 {savedRoutes.length ? (
                   <section>
-                    <div className="mb-3 flex items-center justify-between border-b border-line pb-2">
+                    <div className="mb-3 flex items-center justify-between pb-2">
                       <p className="flex items-center gap-2 text-sm font-medium text-fg">
                         <Icon name="bookmark" size={15} className="text-accent-ink" />
                         {tr("Маршруты")}
@@ -420,7 +384,7 @@ export function ProfilePage() {
 
                 {savedEvents.length ? (
                   <section>
-                    <div className="mb-3 flex items-center justify-between border-b border-line pb-2">
+                    <div className="mb-3 flex items-center justify-between pb-2">
                       <p className="flex items-center gap-2 text-sm font-medium text-fg">
                         <Icon name="bookmark" size={15} className="text-accent-ink" />
                         {tr("События")}
@@ -604,8 +568,7 @@ export function ProfilePage() {
                     {tr("Пройти обучение заново")}
                   </Button>
                 </div>
-                <p className="mt-3 flex items-center gap-1.5 text-meta text-muted">
-                  <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                <p className="mt-3 text-meta text-muted">
                   {tr("Данные профиля хранятся в этом браузере и не отправляются на сервер.")}
                 </p>
               </div>
@@ -626,7 +589,7 @@ export function ProfilePage() {
                       <dt className="text-muted">{tr("Маршрутов")}</dt>
                       <dd className="font-medium text-fg">{myRoutes.length}</dd>
                     </div>
-                    <div className="flex items-center justify-between gap-3 border-t border-line pt-3 text-sm">
+                    <div className="flex items-center justify-between gap-3 pt-3 text-sm">
                       <dt className="text-muted">{tr("В сообществе")}</dt>
                       <dd className="font-medium text-fg">
                         {users.length} {tr("профилей")}

@@ -13,15 +13,12 @@ export function NotFoundPage() {
   return (
     <div className="page-wrap">
       <section className="mx-auto max-w-2xl text-center">
-        <p className="font-display text-[72px] font-semibold leading-none tracking-[-0.04em] text-accent sm:text-[112px]">
+        <p className="font-mono text-[72px] font-medium leading-none tracking-[-0.04em] text-accent sm:text-[112px]">
           404
         </p>
         <h1 className="mt-4 font-display text-2xl font-semibold tracking-[-0.02em] text-fg sm:text-3xl">
           {tr("Такой страницы нет")}
         </h1>
-        <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-muted">
-          {tr("Возможно, ссылка устарела или в адресе опечатка. Но в городе точно есть куда сходить.")}
-        </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <ButtonLink to="/" variant="primary" icon="home">
             {tr("На главную")}

@@ -1,22 +1,22 @@
+import { SearchField } from "@/components/search/SearchField";
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import type { CategoryId, Companion, Place } from "@/types";
 import {
-  categories,
   categoryMap,
   companionOptions,
   countPlacesByCategory,
 } from "@/data/categories";
 import { useApp } from "@/context/AppContext";
 import { useDelayedReady } from "@/hooks/useDelayedReady";
-import { cn, normalize, pluralizePlaces } from "@/lib/utils";
+import { cn, normalize } from "@/lib/utils";
 import { localeFor, tr } from "@/i18n/runtime";
 import { CategoryFilter } from "@/components/places/CategoryFilter";
 import { PlaceCard, PlaceCardSkeleton } from "@/components/places/PlaceCard";
 import { PlaceDetail } from "@/components/places/PlaceDetail";
 import { PageHeader, EmptyState } from "@/components/ui/Bits";
 import { Button, ButtonLink, IconButton } from "@/components/ui/Button";
-import { Field, Input, Select } from "@/components/ui/Field";
+import { Field, Select } from "@/components/ui/Field";
 import { Icon } from "@/components/ui/Icon";
 import { VoiceSearchButton } from "@/components/search/VoiceSearch";
 
@@ -171,36 +171,30 @@ export function GuidePage() {
         }
       />
 
-      <p className="mt-4 flex items-center gap-2 text-sm text-muted">
-        <Icon name="guide" size={16} className="text-accent" />
-        {pluralizePlaces(places.length)} · {categories.length} {tr("категорий")}
-      </p>
-
       <section data-reveal className="card mt-6 p-3.5 sm:p-4" aria-label={tr("Поиск и фильтры")}>
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-          <Input
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder={tr("Найти место, район, кофе, музей…")}
-            leadingIcon="search"
-            className="pr-12"
-            wrapperClassName="flex-1"
-            aria-label={tr("Поиск по местам")}
-            trailing={
-              query ? (
-                <IconButton
-                  icon="close"
-                  label={tr("Очистить поиск")}
-                  size="sm"
-                  onClick={() => setQuery("")}
-                />
-              ) : null
-            }
-          />
+          <div className="flex min-w-0 flex-1 items-center gap-2">
+            <SearchField
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              wrapperClassName="min-w-0 flex-1"
+              aria-label={tr("Поиск по местам")}
+              trailing={
+                query ? (
+                  <IconButton
+                    icon="close"
+                    label={tr("Очистить поиск")}
+                    size="sm"
+                    onClick={() => setQuery("")}
+                  />
+                ) : null
+              }
+            />
+            <VoiceSearchButton />
+          </div>
           <div className="flex gap-2">
-            <VoiceSearchButton className="hidden xs:inline-flex" />
             <Button
-              variant={showFilters || activeFilterCount ? "secondary" : "secondary"}
+              variant="secondary"
               size="md"
               icon="filter"
               onClick={() => setShowFilters((value) => !value)}
@@ -223,17 +217,16 @@ export function GuidePage() {
               className="flex-1 sm:flex-none"
             >
               {tr("Избранное")}
-              <span className="tabular-nums opacity-70">{favorites.length}</span>
             </Button>
           </div>
         </div>
 
-        <div className="mt-3 border-t border-line pt-3">
+        <div className="mt-3 pt-3">
           <CategoryFilter value={category} onChange={setCategory} counts={counts} />
         </div>
 
         {showFilters ? (
-          <div className="mt-4 grid gap-3 border-t border-line pt-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-4 grid gap-3 pt-4 sm:grid-cols-2 lg:grid-cols-4">
             <Field id="filter-district" label={tr("Район")}>
               <Select id="filter-district" value={district} onChange={(event) => setDistrict(event.target.value)}>
                 <option value="all">{tr("Все районы")}</option>
@@ -295,7 +288,7 @@ export function GuidePage() {
         ) : null}
       </div>
 
-      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="place-grid mt-4">
         {!ready ? (
           Array.from({ length: 6 }).map((_, index) => <PlaceCardSkeleton key={index} />)
         ) : filtered.length ? (
@@ -303,7 +296,7 @@ export function GuidePage() {
             <PlaceCard key={place.id} place={place} onOpen={openPlace} />
           ))
         ) : (
-          <div className="sm:col-span-2 lg:col-span-3">
+          <div className="col-span-full">
             <EmptyState
               icon="guide"
               title={tr("Здесь пока пусто")}
@@ -321,28 +314,6 @@ export function GuidePage() {
           </div>
         )}
       </div>
-
-      <section data-reveal className="mt-10 flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-        <div className="flex items-start gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent-ink">
-            <Icon name="location" size={19} />
-          </span>
-          <div>
-            <p className="font-medium text-fg">{tr("Не хватает места, которое вы любите?")}</p>
-            <p className="mt-1 text-sm text-muted">
-              {tr("Добавьте его на карту — точка сразу появится в гиде и в маршрутах.")}
-            </p>
-          </div>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <ButtonLink to="/map?add=1" variant="secondary" size="sm" icon="plus">
-            {tr("Добавить на карту")}
-          </ButtonLink>
-          <ButtonLink to="/feed?create=1" variant="primary" size="sm" icon="feed">
-            {tr("Поделиться местом")}
-          </ButtonLink>
-        </div>
-      </section>
 
       <PlaceDetail place={selectedPlace} onClose={closePlace} onSelectPlace={openPlace} />
     </div>

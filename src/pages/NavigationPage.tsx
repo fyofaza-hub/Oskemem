@@ -246,7 +246,7 @@ export function NavigationPage() {
             <Icon name="check" size={18} />
           </span>
           <div className="min-w-0">
-            <p className="font-display text-base font-semibold text-fg">
+            <p className="text-base font-semibold text-fg">
               {currentUser ? tr("Добро пожаловать, {name}!", { name: currentUser.name }) : tr("Добро пожаловать в Oskemen Culture.")}
             </p>
             <p className="mt-1 text-sm leading-relaxed text-muted">
@@ -265,23 +265,6 @@ export function NavigationPage() {
         }
       />
 
-      {/* Что это за сайт — коротко и человеческим языком */}
-      <section data-reveal className="card mt-6 p-5 sm:p-6">
-        <h2 className="font-display text-lg font-semibold text-fg">
-          {tr("О чём вообще этот сайт?")}
-        </h2>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted sm:text-[15px]">
-          {tr(
-            "Oskemen Culture — справочник по Өскемену для тех, кто хочет интересно провести вечер или выходной: места, события и маршруты, собранные людьми, которые здесь живут. Задача простая: не бегать по разным спискам, а быстро найти подходящее место, сохранить его и отправиться туда.",
-          )}
-        </p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <span className="badge">{tr("180+ мест города")}</span>
-          <span className="badge">{tr("афиша событий")}</span>
-          <span className="badge">{tr("готовые маршруты")}</span>
-        </div>
-      </section>
-
       {/* Шаги первого знакомства */}
       <section data-reveal className="mt-8">
         <h2 className="font-display text-xl font-semibold text-fg">
@@ -298,11 +281,11 @@ export function NavigationPage() {
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-ink">
                     <Icon name={step.icon} size={19} />
                   </span>
-                  <span className="font-display text-meta font-semibold tabular-nums text-muted">
+                  <span className="font-mono text-meta font-medium text-muted">
                     {tr("Шаг {n}", { n: index + 1 })}
                   </span>
                 </div>
-                <h3 className="mt-3 font-display text-lg font-semibold text-fg">{step.title}</h3>
+                <h3 className="mt-3 text-lg font-semibold text-fg">{step.title}</h3>
                 <p className="mt-1.5 flex-1 text-sm leading-relaxed text-muted">{step.description}</p>
                 <div className="mt-4">
                   <ButtonLink to={step.to} variant="secondary" size="sm" iconRight="arrowRight">
@@ -331,7 +314,7 @@ export function NavigationPage() {
                   <Icon name={section.icon} size={20} />
                 </span>
                 <div className="min-w-0">
-                  <h3 className="font-display text-lg font-semibold text-fg">{section.title}</h3>
+                  <h3 className="text-lg font-semibold text-fg">{section.title}</h3>
                 </div>
               </div>
               <p className="mt-3 text-sm leading-relaxed text-fg">{section.summary}</p>
@@ -419,19 +402,6 @@ export function NavigationPage() {
         </div>
       </section>
 
-      {/* Если совсем запутались */}
-      <div className="card mt-8 flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:gap-4 sm:p-5">
-        <div className="flex items-start gap-3">
-          <Icon name="shield" size={17} className="mt-0.5 shrink-0 text-accent" />
-          <p className="text-sm leading-relaxed text-muted">
-            {tr("Запутались и не хочется разбираться дальше? Нажмите «Главная» в меню слева и начните сначала — сайт не сложнее, чем интернет-магазин.")}
-          </p>
-        </div>
-        <div className="hidden h-8 w-px shrink-0 bg-line sm:block" />
-        <ButtonLink to="/" variant="secondary" size="sm" icon="home">
-          {tr("На главную")}
-        </ButtonLink>
-      </div>
     </div>
   );
 }

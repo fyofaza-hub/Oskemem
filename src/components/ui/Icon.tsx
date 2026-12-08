@@ -1,110 +1,109 @@
-import type { ComponentProps } from "react";
-import { Icon as IconifyIcon } from "@iconify/react";
-import homeIcon from "@iconify-icons/iconmind/home-outline-regular";
-import compassIcon from "@iconify-icons/iconmind/compass-outline-regular";
-import navigateIcon from "@iconify-icons/iconmind/navigate-outline-regular";
-import mapIcon from "@iconify-icons/iconmind/map-outline-regular";
-import routeIcon from "@iconify-icons/iconmind/route-alt-outline-regular";
-import routePlannerIcon from "@iconify-icons/iconmind/route-planner-outline-regular";
-import calendarIcon from "@iconify-icons/iconmind/calendar-outline-regular";
-import calendarAddIcon from "@iconify-icons/iconmind/calendar-add-outline-regular";
-import calendarDaysIcon from "@iconify-icons/iconmind/calendar-days-outline-regular";
-import calendarOffIcon from "@iconify-icons/iconmind/calendar-off-outline-regular";
-import chatIcon from "@iconify-icons/iconmind/chat-dot-outline-regular";
-import messageIcon from "@iconify-icons/iconmind/message-outline-regular";
-import heartIcon from "@iconify-icons/iconmind/heart-outline-regular";
-import bookmarkIcon from "@iconify-icons/iconmind/bookmark-outline-regular";
-import userIcon from "@iconify-icons/iconmind/user-outline-regular";
-import usersIcon from "@iconify-icons/iconmind/users-outline-regular";
-import coupleIcon from "@iconify-icons/iconmind/couple-outline-regular";
-import friendsIcon from "@iconify-icons/iconmind/friends-outline-regular";
-import familyIcon from "@iconify-icons/iconmind/family-outline-regular";
-import searchIcon from "@iconify-icons/iconmind/search-outline-regular";
-import plusIcon from "@iconify-icons/iconmind/plus-outline-regular";
-import locationIcon from "@iconify-icons/iconmind/location-outline-regular";
-import globeIcon from "@iconify-icons/iconmind/globe-outline-regular";
-import sunIcon from "@iconify-icons/iconmind/sun-outline-regular";
-import moonIcon from "@iconify-icons/iconmind/moon-outline-regular";
-import settingsIcon from "@iconify-icons/iconmind/settings-outline-regular";
-import logoutIcon from "@iconify-icons/iconmind/logout-outline-regular";
-import gridIcon from "@iconify-icons/iconmind/grid-outline-regular";
-import layersIcon from "@iconify-icons/iconmind/layers-outline-regular";
-import filterIcon from "@iconify-icons/iconmind/filter-outline-regular";
-import sortIcon from "@iconify-icons/iconmind/sort-outline-regular";
-import shareIcon from "@iconify-icons/iconmind/share-outline-regular";
-import clockIcon from "@iconify-icons/iconmind/clock-outline-regular";
-import ticketIcon from "@iconify-icons/iconmind/event-ticket-outline-regular";
-import walletIcon from "@iconify-icons/iconmind/wallet-outline-regular";
-import coinsIcon from "@iconify-icons/iconmind/coins-outline-regular";
-import giftIcon from "@iconify-icons/iconmind/gift-box-outline-regular";
-import distanceIcon from "@iconify-icons/iconmind/distance-outline-regular";
-import crosshairIcon from "@iconify-icons/iconmind/crosshair-outline-regular";
-import coffeeIcon from "@iconify-icons/iconmind/coffee-cup-outline-regular";
-import treeIcon from "@iconify-icons/iconmind/tree-outline-regular";
-import filmIcon from "@iconify-icons/iconmind/film-roll-outline-regular";
-import museumIcon from "@iconify-icons/iconmind/museum-outline-regular";
-import runningIcon from "@iconify-icons/iconmind/running-outline-regular";
-import landmarkIcon from "@iconify-icons/iconmind/landmark-outline-regular";
-import waveIcon from "@iconify-icons/iconmind/wave-outline-regular";
-import checkIcon from "@iconify-icons/iconmind/check-outline-regular";
-import closeIcon from "@iconify-icons/iconmind/close-outline-regular";
-import arrowLeftIcon from "@iconify-icons/iconmind/arrow-left-outline-regular";
-import arrowRightIcon from "@iconify-icons/iconmind/arrow-right-outline-regular";
-import arrowUpIcon from "@iconify-icons/iconmind/arrow-up-outline-regular";
-import arrowDownIcon from "@iconify-icons/iconmind/arrow-down-outline-regular";
-import chevronLeftIcon from "@iconify-icons/iconmind/chevron-left-outline-regular";
-import chevronRightIcon from "@iconify-icons/iconmind/chevron-right-outline-regular";
-import chevronDownIcon from "@iconify-icons/iconmind/chevron-down-outline-regular";
-import editIcon from "@iconify-icons/iconmind/edit-outline-regular";
-import cameraIcon from "@iconify-icons/iconmind/camera-outline-regular";
-import imageIcon from "@iconify-icons/iconmind/image-outline-regular";
-import galleryIcon from "@iconify-icons/iconmind/gallery-outline-regular";
-import uploadIcon from "@iconify-icons/iconmind/upload-outline-regular";
-import trashIcon from "@iconify-icons/iconmind/trash-outline-regular";
-import copyIcon from "@iconify-icons/iconmind/copy-outline-regular";
-import refreshIcon from "@iconify-icons/iconmind/refresh-outline-regular";
-import saveIcon from "@iconify-icons/iconmind/save-outline-regular";
-import sendIcon from "@iconify-icons/iconmind/send-outline-regular";
-import visibilityIcon from "@iconify-icons/iconmind/visibility-outline-regular";
-import eyeOffIcon from "@iconify-icons/iconmind/eye-off-outline-regular";
-import mailIcon from "@iconify-icons/iconmind/mail-outline-regular";
-import lockIcon from "@iconify-icons/iconmind/lock-outline-regular";
-import shieldIcon from "@iconify-icons/iconmind/shield-outline-regular";
-import infoIcon from "@iconify-icons/iconmind/info-outline-regular";
-import warningIcon from "@iconify-icons/iconmind/warning-outline-regular";
-import alertIcon from "@iconify-icons/iconmind/alert-outline-regular";
-import downloadIcon from "@iconify-icons/iconmind/download-outline-regular";
-import linkIcon from "@iconify-icons/iconmind/link-outline-regular";
-import notebookIcon from "@iconify-icons/iconmind/notebook-outline-regular";
-import clipboardIcon from "@iconify-icons/iconmind/clipboard-outline-regular";
+import { Icon as IconifyIcon, type IconifyIcon as IconData } from "@iconify/react";
+import homeIcon from "@iconify-icons/streamline-ultimate/house-1";
+import guideIcon from "@iconify-icons/streamline-ultimate/compass-1";
+import planIcon from "@iconify-icons/streamline/travel-map-navigation-arrow-compass-arrow-map-bearing-navigation-maps-heading-gps";
+import mapIcon from "@iconify-icons/streamline-ultimate/maps";
+import routesIcon from "@iconify-icons/streamline-ultimate/trip-road";
+import routePlannerIcon from "@iconify-icons/streamline-ultimate/trip-pin-multiple";
+import eventsIcon from "@iconify-icons/streamline-ultimate/calendar-3";
+import calendarAddIcon from "@iconify-icons/streamline/calendar-add";
+import calendarDaysIcon from "@iconify-icons/streamline/interface-calendar-date-month-thirty-thirty-calendar-date-week-day-month";
+import calendarOffIcon from "@iconify-icons/streamline/interface-calendar-disable-calendar-date-day-delete-disable-month-remove";
+import feedIcon from "@iconify-icons/streamline-ultimate/messages-bubble-square-typing";
+import commentIcon from "@iconify-icons/streamline-ultimate/messages-bubble-text";
+import heartIcon from "@iconify-icons/streamline/heart";
+import bookmarkIcon from "@iconify-icons/streamline/bookmark";
+import userIcon from "@iconify-icons/streamline/user-single-neutral-male";
+import usersIcon from "@iconify-icons/streamline-ultimate/multiple-neutral-2";
+import coupleIcon from "@iconify-icons/streamline-ultimate/multiple-users-1";
+import friendsIcon from "@iconify-icons/streamline/user-multiple-group";
+import familyIcon from "@iconify-icons/streamline/user-multiple-circle";
+import searchIcon from "@iconify-icons/streamline/interface-search-glass-search-magnifying";
+import plusIcon from "@iconify-icons/streamline/add-1";
+import minusIcon from "@iconify-icons/streamline/subtract-1";
+import locationIcon from "@iconify-icons/streamline/travel-map-location-pin-navigation-map-maps-pin-gps-location";
+import globeIcon from "@iconify-icons/streamline-ultimate/coding-apps-website-network-globe";
+import sunIcon from "@iconify-icons/streamline-ultimate/weather-sun";
+import moonIcon from "@iconify-icons/streamline-ultimate/night-moon-half-1";
+import settingsIcon from "@iconify-icons/streamline-ultimate/cog";
+import logoutIcon from "@iconify-icons/streamline-ultimate/workflow-exit-door";
+import moreIcon from "@iconify-icons/streamline-ultimate/navigation-menu-horizontal-1";
+import gridIcon from "@iconify-icons/streamline-ultimate/layout-dashboard-1";
+import layersIcon from "@iconify-icons/streamline-ultimate/layers-stacked";
+import filterIcon from "@iconify-icons/streamline-ultimate/filter-1";
+import sortIcon from "@iconify-icons/streamline-ultimate/arrange-list-descending";
+import shareIcon from "@iconify-icons/streamline-ultimate/share";
+import clockIcon from "@iconify-icons/streamline-ultimate/time-clock-circle";
+import ticketIcon from "@iconify-icons/streamline-ultimate/ticket-1";
+import walletIcon from "@iconify-icons/streamline-ultimate/money-wallet-open";
+import coinsIcon from "@iconify-icons/streamline-ultimate/accounting-coins";
+import giftIcon from "@iconify-icons/streamline-ultimate/gift-box-1";
+import distanceIcon from "@iconify-icons/streamline/interface-edit-ruler-ruler-company-office-supplies-work";
+import crosshairIcon from "@iconify-icons/streamline/travel-map-location-target-1-navigation-location-map-services-maps-gps-target";
+import coffeeIcon from "@iconify-icons/streamline/food-drinks-coffee-mug-coffee-cook-cup-drink-mug-cooking-nutrition-cafe-caffeine-food";
+import treeIcon from "@iconify-icons/streamline/tree-2";
+import filmIcon from "@iconify-icons/streamline-ultimate/movies-reel";
+import museumIcon from "@iconify-icons/streamline/travel-places-painting-painting-entertainment-display-museum-event-hobby-exhibit";
+import runningIcon from "@iconify-icons/streamline-ultimate/athletics-running-1";
+import landmarkIcon from "@iconify-icons/streamline/bank";
+import waveIcon from "@iconify-icons/streamline/travel-places-beach-island-waves-outdoor-recreation-tree-beach-palm-wave-water";
+import checkIcon from "@iconify-icons/streamline/check";
+import closeIcon from "@iconify-icons/streamline/delete-1";
+import arrowLeftIcon from "@iconify-icons/streamline/interface-arrows-move-left-move-left-arrows";
+import arrowRightIcon from "@iconify-icons/streamline/interface-arrows-move-right-move-right-arrows";
+import arrowUpIcon from "@iconify-icons/streamline/interface-arrows-move-up-move-up-arrows";
+import arrowDownIcon from "@iconify-icons/streamline/interface-arrows-move-down-move-down-arrows";
+import chevronLeftIcon from "@iconify-icons/streamline/interface-arrows-button-left-arrow-keyboard-left";
+import chevronRightIcon from "@iconify-icons/streamline/interface-arrows-button-right-arrow-right-keyboard";
+import chevronDownIcon from "@iconify-icons/streamline/interface-arrows-button-down-arrow-down-keyboard";
+import editIcon from "@iconify-icons/streamline-ultimate/pencil-1";
+import cameraIcon from "@iconify-icons/streamline-ultimate/camera-small";
+import imageIcon from "@iconify-icons/streamline/image-picture-landscape-2-photos-photo-landscape-picture-photography-camera-pictures";
+import galleryIcon from "@iconify-icons/streamline-ultimate/picture-stack-landscape";
+import uploadIcon from "@iconify-icons/streamline/upload-box-1";
+import trashIcon from "@iconify-icons/streamline-ultimate/bin-1";
+import copyIcon from "@iconify-icons/streamline/interface-edit-copy-clipboard-copy-cut-paste";
+import refreshIcon from "@iconify-icons/streamline-ultimate/synchronize-refresh-arrow";
+import saveIcon from "@iconify-icons/streamline-ultimate/floppy-disk-1";
+import sendIcon from "@iconify-icons/streamline-ultimate/send-email-fly";
+import eyeIcon from "@iconify-icons/streamline/interface-edit-view-eye-eyeball-open-view";
+import eyeOffIcon from "@iconify-icons/streamline/interface-edit-view-off-disable-eye-eyeball-hide-off-view";
+import mailIcon from "@iconify-icons/streamline-ultimate/envelope-sealed";
+import lockIcon from "@iconify-icons/streamline-ultimate/lock-5";
+import shieldIcon from "@iconify-icons/streamline-ultimate/shield-check-1";
+import infoIcon from "@iconify-icons/streamline-ultimate/information-circle";
+import warningIcon from "@iconify-icons/streamline/interface-alert-warning-triangle-frame-alert-warning-triangle-exclamation-caution";
+import alertIcon from "@iconify-icons/streamline-ultimate/alert-octagon-1";
+import downloadIcon from "@iconify-icons/streamline-ultimate/download-bottom";
+import linkIcon from "@iconify-icons/streamline/interface-link-create-hyperlink-link-make-unlink";
+import notebookIcon from "@iconify-icons/streamline-ultimate/notes-book-text";
+import clipboardIcon from "@iconify-icons/streamline/empty-clipboard";
+import fullscreenIcon from "@iconify-icons/streamline-ultimate/expand-full";
 
-/** Микрофон: в наборе Iconmind нет, поэтому outline-иконка описана вручную в том же стиле. */
-const micIcon = {
+const micIcon: IconData = {
   width: 24,
   height: 24,
-  body: '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></g>',
-};
-
-/** Полноэкранный режим: четыре уголка кадра. */
-const fullscreenIcon = {
-  width: 24,
-  height: 24,
-  body: '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5a2 2 0 0 1 2-2h3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M21 16v3a2 2 0 0 1-2 2h-3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/></g>',
+  body:
+    '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>' +
+    '<path d="M19 10v2a7 7 0 0 1-14 0v-2"/>' +
+    '<line x1="12" x2="12" y1="19" y2="22"/>' +
+    '</g>',
 };
 
 const iconRegistry = {
   home: homeIcon,
-  guide: compassIcon,
-  plan: navigateIcon,
+  guide: guideIcon,
+  plan: planIcon,
   map: mapIcon,
-  routes: routeIcon,
+  routes: routesIcon,
   routePlanner: routePlannerIcon,
-  events: calendarIcon,
+  events: eventsIcon,
   calendarAdd: calendarAddIcon,
   calendarDays: calendarDaysIcon,
   calendarOff: calendarOffIcon,
-  feed: chatIcon,
-  comment: messageIcon,
+  feed: feedIcon,
+  comment: commentIcon,
   heart: heartIcon,
   bookmark: bookmarkIcon,
   user: userIcon,
@@ -114,13 +113,14 @@ const iconRegistry = {
   family: familyIcon,
   search: searchIcon,
   plus: plusIcon,
+  minus: minusIcon,
   location: locationIcon,
   globe: globeIcon,
   sun: sunIcon,
   moon: moonIcon,
   settings: settingsIcon,
   logout: logoutIcon,
-  more: gridIcon,
+  more: moreIcon,
   grid: gridIcon,
   layers: layersIcon,
   filter: filterIcon,
@@ -159,7 +159,7 @@ const iconRegistry = {
   refresh: refreshIcon,
   save: saveIcon,
   send: sendIcon,
-  eye: visibilityIcon,
+  eye: eyeIcon,
   eyeOff: eyeOffIcon,
   mail: mailIcon,
   lock: lockIcon,
@@ -184,15 +184,11 @@ interface IconProps {
   label?: string;
 }
 
-/**
- * Единый набор иконок Iconmind (outline, regular) через @iconify/react.
- * Данные подключены локально, без обращения к сети.
- */
 export function Icon({ name, size = 18, className, label }: IconProps) {
-  const icon: ComponentProps<typeof IconifyIcon>["icon"] = iconRegistry[name];
   return (
     <IconifyIcon
-      icon={icon}
+      icon={iconRegistry[name]}
+      data-icon={name}
       width={size}
       height={size}
       className={className}
@@ -202,4 +198,10 @@ export function Icon({ name, size = 18, className, label }: IconProps) {
       focusable="false"
     />
   );
+}
+
+/** SVG для контролов Leaflet, которые создаются за пределами React. */
+export function iconMarkup(name: IconName, size: number) {
+  const { body, width = 24, height = 24, left = 0, top = 0 } = iconRegistry[name];
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${left} ${top} ${width} ${height}" width="${size}" height="${size}" focusable="false" aria-hidden="true" data-icon="${name}">${body}</svg>`;
 }

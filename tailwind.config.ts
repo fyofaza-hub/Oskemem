@@ -6,10 +6,12 @@ export default {
     extend: {
       colors: {
         canvas: "rgb(var(--canvas) / <alpha-value>)",
+        chrome: "rgb(var(--chrome) / <alpha-value>)",
         surface: "rgb(var(--surface) / <alpha-value>)",
         sunken: "rgb(var(--sunken) / <alpha-value>)",
         line: "rgb(var(--line) / <alpha-value>)",
         "line-strong": "rgb(var(--line-strong) / <alpha-value>)",
+        control: "rgb(var(--control-line) / <alpha-value>)",
         fg: "rgb(var(--fg) / <alpha-value>)",
         muted: "rgb(var(--fg-muted) / <alpha-value>)",
         faint: "rgb(var(--fg-faint) / <alpha-value>)",
@@ -25,12 +27,14 @@ export default {
           hover: "rgb(var(--danger-hover) / <alpha-value>)",
           soft: "rgb(var(--danger-soft) / <alpha-value>)",
           ink: "rgb(var(--danger-ink) / <alpha-value>)",
+          on: "rgb(var(--danger-on) / <alpha-value>)",
         },
         scrim: "rgb(var(--scrim) / <alpha-value>)",
       },
       fontFamily: {
-        sans: ["Inter Variable", "Inter", "system-ui", "sans-serif"],
-        display: ["Onest Variable", "Onest", "Inter Variable", "system-ui", "sans-serif"],
+        sans: ["var(--font-body)"],
+        display: ["var(--font-display)"],
+        mono: ["var(--font-mono)"],
       },
       fontSize: {
         meta: ["13px", { lineHeight: "18px" }],

@@ -4,6 +4,16 @@ export type TranslationDictionary = Record<string, string>;
 
 /** Source copy is Russian; each row contains the English and Kazakh equivalent. */
 const messages: Array<readonly [source: string, en: string, kk: string]> = [
+  ["Приблизить карту", "Zoom in", "Картаны үлкейту"],
+  ["Отдалить карту", "Zoom out", "Картаны кішірейту"],
+  ["Иконки Streamline", "Icons by Streamline", "Streamline белгішелері"],
+  ["Категории выбранных мест", "Selected place categories", "Таңдалған орындар санаттары"],
+  ["Выбранные места", "Selected places", "Таңдалған орындар"],
+  ["Все подходящие места уже выбраны", "All matching places are selected", "Сәйкес орындардың бәрі таңдалған"],
+  ["Все подходящие места уже в маршруте", "All matching places are already on the route", "Сәйкес орындардың бәрі маршрутқа қосылған"],
+  ["Өскемен, Казахстан", "Oskemen, Kazakhstan", "Өскемен, Қазақстан"],
+  ["Войдите, чтобы открыть свои сохранённые места и маршруты.", "Sign in to find your saved places and routes.", "Сақталған орындарыңыз бен маршруттарыңызды көру үшін кіріңіз."],
+  ["Создайте профиль, чтобы сохранять места и собирать маршруты.", "Create a profile to save places and build routes.", "Орындарды сақтап, маршруттар құрастыру үшін профиль ашыңыз."],
   ["180+ мест города", "180+ places in the city", "Қаладағы 180+ орын"],
   ["7 дней", "7 days", "7 күн"],
   ["AI-гид Өскемен", "AI guide for Oskemen", "Өскеменнің AI-гиді"],
@@ -884,7 +894,6 @@ const messages: Array<readonly [source: string, en: string, kk: string]> = [
   ["проверяемые данные", "verifiable data", "тексерілген деректер"],
   ["профилей", "profiles", "профиль"],
   ["профиль", "profile", "профиль"],
-  ["профиль сообщества", "community profile", "қауымдастық профилі"],
   ["профиль →", "profile →", "профиль →"],
   ["профиля", "profiles", "профиль"],
   ["публикации", "posts", "жазбалар"],
@@ -1369,6 +1378,7 @@ const messages: Array<readonly [source: string, en: string, kk: string]> = [
   ["Источник", "Source", "Дереккөз"],
   ["Найти место, событие или маршрут", "Search places, events, or routes", "Орын, оқиға немесе маршрут іздеу"],
   ["Поиск", "Search", "Іздеу"],
+  ["Поиск…", "Search…", "Іздеу…"],
   ["Разделы", "Sections", "Бөлімдер"],
   ["Разделы сайта", "Site sections", "Сайт бөлімдері"],
   ["Светлая", "Light", "Ашық"],

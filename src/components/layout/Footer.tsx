@@ -9,7 +9,7 @@ export function Footer() {
 
   return (
     <>
-      <footer className="border-t border-line bg-surface">
+      <footer className="bg-surface">
         <div className="mx-auto flex w-full max-w-[1240px] flex-wrap items-center gap-x-5 gap-y-1 px-4 pt-2 pb-[calc(4.5rem_+_env(safe-area-inset-bottom))] text-meta text-muted sm:px-6 lg:px-8 lg:pb-2">
           <button
             type="button"
@@ -52,7 +52,7 @@ export function Footer() {
                 <img src={credit.image} alt="" className="h-12 w-16 shrink-0 rounded-lg object-cover" loading="lazy" />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium text-fg">{tr(credit.title)}</p>
-                  <p className="mt-0.5 truncate text-meta text-muted">
+                  <p className="mt-0.5 truncate font-mono text-meta text-muted">
                     {credit.author} · {credit.source} · {credit.license}
                   </p>
                 </div>
@@ -69,6 +69,15 @@ export function Footer() {
           </ul>
 
           <p className="text-meta leading-relaxed text-muted">{unsplashNote}</p>
+          <p className="text-meta leading-relaxed text-muted">
+            <a href="https://www.streamlinehq.com/" target="_blank" rel="noreferrer" className="underline underline-offset-2">
+              {tr("Иконки Streamline")}
+            </a>
+            {" · "}
+            <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="underline underline-offset-2">
+              CC BY 4.0
+            </a>
+          </p>
         </div>
       </Modal>
     </>

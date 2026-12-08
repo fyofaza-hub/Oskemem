@@ -122,7 +122,7 @@ export function Modal({
             )}
           >
             {hasHeader ? (
-              <div className="flex shrink-0 items-start justify-between gap-4 border-b border-line px-5 py-4 sm:px-6 sm:py-5">
+              <div className="flex shrink-0 items-start justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5">
                 <div className="min-w-0">
                   {title ? (
                     <h2 className="font-display text-xl font-semibold leading-snug tracking-[-0.015em] text-fg">
@@ -146,7 +146,7 @@ export function Modal({
               />
             ) : null}
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">{children}</div>
-            {footer ? <div className="shrink-0 border-t border-line bg-surface px-5 py-4 sm:px-6">{footer}</div> : null}
+            {footer ? <div className="shrink-0 bg-surface px-5 py-4 sm:px-6">{footer}</div> : null}
           </motion.div>
         </div>
       ) : null}

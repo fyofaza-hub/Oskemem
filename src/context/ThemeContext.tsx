@@ -8,37 +8,33 @@ import {
   type ReactNode,
 } from "react";
 
-export type Theme = "light" | "charcoal" | "solarized-dark" | "panic-mode" | "gotham";
+export type Theme = "light" | "charcoal";
 
 const LIGHT_THEME: Theme = "light";
 const DEFAULT_DARK: Theme = "charcoal";
 
-const DARK_THEMES: readonly Theme[] = ["charcoal", "solarized-dark", "panic-mode", "gotham"];
-
-export const isDarkTheme = (theme: Theme): boolean => theme !== LIGHT_THEME;
-
 const STORAGE_KEY = "oskemen-theme";
-const THEME_COLORS: Record<Theme, string> = {
-  light: "#F8F5EC",
-  charcoal: "#112725",
-  "solarized-dark": "#002B36",
-  "panic-mode": "#12141C",
-  gotham: "#0F131A",
+
+export const THEME_SWATCHES: Record<Theme, readonly [string, string, string]> = {
+  light: ["#F6F3EF", "#FFFDFA", "#903D2B"],
+  charcoal: ["#181615", "#25211F", "#F1AD84"],
 };
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-const isTheme = (value: string | null | undefined): value is Theme =>
-  value === "light" ||
-  value === "charcoal" ||
-  value === "solarized-dark" ||
-  value === "panic-mode" ||
-  value === "gotham";
-
-/** Старые сборки сохраняли просто "dark" — считаем это Charcoal. */
-function normalizeTheme(value: string | null | undefined): Theme | null {
-  if (value === "dark") return "charcoal";
-  return isTheme(value) ? value : null;
+function normalizeTheme(value: string | null): Theme | null {
+  switch (value) {
+    case "light":
+      return LIGHT_THEME;
+    case "charcoal":
+    case "dark":
+    case "solarized-dark":
+    case "panic-mode":
+    case "gotham":
+      return DEFAULT_DARK;
+    default:
+      return null;
+  }
 }
 
 function systemTheme(): Theme {
@@ -57,7 +53,7 @@ function applyTheme(theme: Theme) {
   root.dataset.theme = theme;
   root.style.colorScheme = theme === LIGHT_THEME ? "light" : "dark";
   const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-  if (meta) meta.content = THEME_COLORS[theme];
+  if (meta) meta.content = THEME_SWATCHES[theme][0];
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
@@ -71,7 +67,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     const media = window.matchMedia?.("(prefers-color-scheme: light)");
     if (!media) return;
     const onChange = (event: MediaQueryListEvent) => {
-      if (window.localStorage.getItem(STORAGE_KEY)) return;
+      if (normalizeTheme(window.localStorage.getItem(STORAGE_KEY))) return;
       setThemeState(event.matches ? LIGHT_THEME : DEFAULT_DARK);
     };
     media.addEventListener("change", onChange);
@@ -103,13 +99,3 @@ export function useTheme() {
   if (!context) throw new Error("useTheme must be used within ThemeProvider");
   return context;
 }
-/** Все темы и их инлайн-палитры для превью в переключателе. */
-export const THEME_SWATCHES: Record<Theme, readonly [string, string, string]> = {
-  light: ["#F8F5EC", "#FFFDF7", "#0D6757"],
-  charcoal: ["#112725", "#18312E", "#90E2B9"],
-  "solarized-dark": ["#002B36", "#073642", "#F06E32"],
-  "panic-mode": ["#12141C", "#1A1D28", "#5CBEFF"],
-  gotham: ["#0F131A", "#161B22", "#68A0FF"],
-};
-
-export { DARK_THEMES, LIGHT_THEME };

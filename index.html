@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#112725" />
+    <meta name="theme-color" content="#181615" />
 
     <title>Oskemen Culture — открой свой город</title>
     <meta
@@ -60,21 +60,21 @@
       (function () {
         try {
           var THEMES = {
-            light: "#F8F5EC",
-            charcoal: "#112725",
-            "solarized-dark": "#002B36",
-            "panic-mode": "#12141C",
-            gotham: "#0F131A",
+            light: "#F6F3EF",
+            charcoal: "#181615",
           };
           var stored = localStorage.getItem("oskemen-theme");
-          if (stored === "dark") stored = "charcoal";
-          var theme = stored && THEMES[stored] ? stored : window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "charcoal";
+          if (["dark", "solarized-dark", "panic-mode", "gotham"].includes(stored)) stored = "charcoal";
+          var theme = stored === "light" || stored === "charcoal"
+            ? stored
+            : window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "charcoal";
           document.documentElement.dataset.theme = theme;
           document.documentElement.style.colorScheme = theme === "light" ? "light" : "dark";
           var meta = document.querySelector('meta[name="theme-color"]');
           if (meta) meta.setAttribute("content", THEMES[theme]);
         } catch (error) {
           document.documentElement.dataset.theme = "charcoal";
+          document.documentElement.style.colorScheme = "dark";
         }
       })();
     </script>

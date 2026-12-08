@@ -1,68 +1,49 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useApp } from "@/context/AppContext";
 import { cn } from "@/lib/utils";
 import { tr } from "@/i18n/runtime";
 import { Logo } from "@/components/ui/Logo";
 import { Avatar } from "@/components/ui/Avatar";
-import { ButtonLink, IconButton } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { ThemeSwitcher } from "@/components/layout/ThemeSwitcher";
 import { UserMenu } from "@/components/layout/UserMenu";
 import { VoiceSearchButton } from "@/components/search/VoiceSearch";
 
-const sections: Array<{ match: (path: string) => boolean; label: string }> = [
-  { match: (path) => path === "/", label: tr("Главная") },
-  { match: (path) => path.startsWith("/plan"), label: tr("Куда сходить") },
-  { match: (path) => path.startsWith("/guide"), label: tr("Гид") },
-  { match: (path) => path === "/routes/new", label: tr("Новый маршрут") },
-  { match: (path) => path.startsWith("/routes"), label: tr("Маршруты") },
-  { match: (path) => path.startsWith("/map"), label: tr("Карта") },
-  { match: (path) => path.startsWith("/events"), label: tr("События") },
-  { match: (path) => path.startsWith("/feed"), label: tr("Лента") },
-  { match: (path) => path.startsWith("/profile"), label: tr("Профиль") },
-  { match: (path) => path.startsWith("/navigation"), label: tr("Навигация по сайту") },
-  { match: (path) => path.startsWith("/auth"), label: tr("Вход") },
-];
-
 interface TopbarProps {
   onSearch: () => void;
+  onVoice: () => void;
 }
 
-export function Topbar({ onSearch }: TopbarProps) {
-  const location = useLocation();
+export function Topbar({ onSearch, onVoice }: TopbarProps) {
   const { currentUser } = useApp();
-  const section = sections.find((item) => item.match(location.pathname));
-  const title = section?.label ?? tr("Oskemen Culture");
 
   return (
-    <header className="app-safe-top sticky top-0 z-30 border-b border-line bg-canvas/80 backdrop-blur-xl backdrop-saturate-150">
-      <div className="flex h-14 items-center gap-3 px-4 sm:px-6 lg:h-16 lg:px-8">
-        <div className="min-w-0 flex-1 lg:flex-none">
-          <p className="truncate text-[17px] font-semibold tracking-[-0.01em] text-fg lg:text-base">{title}</p>
-        </div>
-
-        <div className="flex shrink-0 items-center gap-1.5">
+    <header className="app-safe-top sticky top-0 z-30 bg-chrome/95 backdrop-blur-xl">
+      <div className="toolbar-layout flex h-14 items-center gap-2 sm:gap-3 lg:h-[4.5rem]">
+        <Logo compact className="shrink-0 lg:hidden" />
+        <div className="flex min-w-0 flex-1 items-center gap-1.5 lg:max-w-sm">
           <button
             type="button"
             onClick={onSearch}
             aria-label={tr("Открыть поиск")}
-            title={tr("Поиск")}
-            className="group hidden h-10 w-64 items-center gap-2.5 rounded-xl border border-line bg-surface px-3 text-left text-sm text-faint shadow-card transition-colors duration-200 hover:border-line-strong hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent lg:flex xl:w-72"
+            aria-keyshortcuts="Control+K Meta+K"
+            className="search-control flex min-w-0 flex-1 items-center gap-2.5 px-3 text-left text-sm text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
-            <span className="flex-1 truncate">{tr("Найти место, событие или маршрут")}</span>
-            <span className="kbd">Ctrl K</span>
+            <Icon name="search" size={18} className="shrink-0" />
+            <span className="truncate">{tr("Поиск…")}</span>
           </button>
-          <VoiceSearchButton />
+          <VoiceSearchButton onClick={onVoice} />
+        </div>
 
-          <IconButton icon="search" label={tr("Открыть поиск")} className="lg:hidden" onClick={onSearch} />
-
+        <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1.5">
           <div className="hidden lg:block">
             <LanguageSwitcher />
           </div>
 
           <div className="hidden lg:block">
-            <ThemeSwitcher />
+            <ThemeSwitcher className="[&>button]:border-transparent [&>button]:bg-transparent [&>button:hover]:bg-sunken" />
           </div>
 
           {currentUser ? (
@@ -86,9 +67,7 @@ export function Topbar({ onSearch }: TopbarProps) {
             {currentUser ? (
               <Avatar user={currentUser} size="sm" />
             ) : (
-              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-line">
-                <Icon name="user" size={16} />
-              </span>
+              <Icon name="user" size={19} />
             )}
           </Link>
         </div>

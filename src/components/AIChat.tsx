@@ -418,16 +418,15 @@ export function ChatPanel({ chat, onClose }: { chat: AIChatState; onClose?: () =
       }}
       className="flex h-full min-h-0 flex-col overflow-hidden rounded-3xl border border-line bg-surface/85 backdrop-blur-2xl shadow-raised"
     >
-      <header className="flex shrink-0 items-center gap-3 border-b border-line px-4 py-3">
-        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-gradient-to-b from-accent to-accent-hover text-white shadow-glow-sm">
+      <header className="flex shrink-0 items-center gap-3 px-4 py-3">
+        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent-ink">
           <Icon name="guide" size={20} />
         </div>
         <div className="min-w-0 flex-1">
-          <h3 className="truncate font-display text-[15px] font-semibold tracking-[-0.01em]">
+          <h3 className="truncate text-[15px] font-semibold tracking-[-0.01em]">
             {tr("AI-гид Өскемен")}
           </h3>
-          <p className="flex items-center gap-1.5 text-meta text-muted">
-            <span aria-hidden="true" className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+          <p className="text-meta text-muted">
             {chat.sending ? tr("Гид печатает…") : tr("Гид по местам")}
           </p>
         </div>
@@ -458,7 +457,7 @@ export function ChatPanel({ chat, onClose }: { chat: AIChatState; onClose?: () =
         )}
       </div>
 
-      <div className="shrink-0 border-t border-line p-3">
+      <div className="shrink-0 p-3">
         <div
           className={cn(
             "flex items-end gap-2 rounded-2xl border border-line bg-sunken pl-3.5 pr-1.5 transition-colors duration-200 focus-within:border-accent",
@@ -531,9 +530,9 @@ export function AIChat() {
             whileHover={{ scale: 1.06 }}
             whileTap={{ scale: 0.94 }}
             transition={{ duration: 0.25, ease: EASE }}
-            className="grid h-14 w-14 place-items-center rounded-full bg-gradient-to-b from-accent to-accent-hover text-white shadow-glow-fab"
+            className="grid h-12 w-12 place-items-center rounded-2xl bg-accent text-accent-on shadow-raised focus-visible:ring-2 focus-visible:ring-accent"
           >
-            <Icon name="guide" size={24} />
+            <Icon name="guide" size={20} />
           </motion.button>
         )}
       </AnimatePresence>

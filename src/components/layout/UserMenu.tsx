@@ -82,7 +82,7 @@ export function UserMenu() {
                 <p className="truncate text-meta text-muted">@{currentUser.username}</p>
               </div>
             </div>
-            <div className="border-t border-line py-1.5">
+            <div className="py-1.5">
               <MenuLink to="/profile" icon="user" onClick={close}>
                 {tr("Мой профиль")}
               </MenuLink>
@@ -96,7 +96,7 @@ export function UserMenu() {
                 {tr("Настройки профиля")}
               </MenuLink>
             </div>
-            <div className="border-t border-line py-1.5">
+            <div className="py-1.5">
               <button
                 type="button"
                 role="menuitem"

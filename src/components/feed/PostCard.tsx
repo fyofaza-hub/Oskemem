@@ -52,7 +52,7 @@ export function PostCard({ post, onOpen, variant = "default" }: PostCardProps) {
 
   if (variant === "compact") {
     return (
-      <article className="card group relative flex gap-3 p-3 transition-colors hover:border-line-strong">
+      <article className="card card-interactive relative flex gap-3 p-3">
         <button
           type="button"
           onClick={() => onOpen?.(post)}
@@ -61,10 +61,10 @@ export function PostCard({ post, onOpen, variant = "default" }: PostCardProps) {
         />
         <img src={post.image} alt="" className="pointer-events-none h-20 w-24 shrink-0 rounded-xl object-cover" loading="lazy" />
         <div className="pointer-events-none min-w-0 flex-1 py-0.5">
-          <h3 className="line-clamp-1 font-display text-[15px] font-semibold text-fg">{post.title}</h3>
+          <h3 className="line-clamp-1 text-[15px] font-semibold text-fg">{post.title}</h3>
           <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-muted">{post.text}</p>
           <p className="mt-1.5 truncate text-meta text-muted">
-            {author?.name ?? tr("Гость")} · {timeAgo(post.createdAt)}
+            {author?.name ?? tr("Гость")} · <time dateTime={post.createdAt}>{timeAgo(post.createdAt)}</time>
           </p>
         </div>
       </article>
@@ -72,18 +72,18 @@ export function PostCard({ post, onOpen, variant = "default" }: PostCardProps) {
   }
 
   return (
-    <article className="card overflow-hidden">
+    <article className="card flex min-w-0 flex-col overflow-hidden">
       <header className="flex items-center gap-3 px-4 pt-4 sm:px-5">
         <Avatar user={author} size="md" />
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold text-fg">{author?.name ?? tr("Гость")}</p>
-          <p className="text-meta text-muted">{timeAgo(post.createdAt)}</p>
+          <time dateTime={post.createdAt} className="text-meta text-muted">{timeAgo(post.createdAt)}</time>
         </div>
       </header>
 
       <div className="px-4 pb-4 pt-3 sm:px-5">
         <button type="button" onClick={() => onOpen?.(post)} className="block w-full text-left">
-          <h3 className="font-display text-xl font-semibold leading-snug tracking-[-0.015em] text-fg hover:text-accent-ink">
+          <h3 className="card-title hover:text-accent-ink">
             {post.title}
           </h3>
         </button>
@@ -93,13 +93,13 @@ export function PostCard({ post, onOpen, variant = "default" }: PostCardProps) {
       <button
         type="button"
         onClick={() => onOpen?.(post)}
-        className="relative block aspect-[16/10] w-full overflow-hidden bg-sunken focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+        className="card-media mt-auto block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
         aria-label={tr("Открыть публикацию") + ": " + post.title}
       >
         <img
           src={post.image}
           alt=""
-          className="h-full w-full object-cover transition-transform duration-700 ease-smooth hover:scale-[1.02]"
+          className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:hover:scale-[1.02]"
           loading="lazy"
         />
       </button>
@@ -133,7 +133,7 @@ export function PostCard({ post, onOpen, variant = "default" }: PostCardProps) {
       {place ? (
         <Link
           to={`/guide?place=${place.id}`}
-          className="flex items-center gap-2 border-t border-line px-4 py-3 text-sm text-muted transition-colors hover:bg-sunken hover:text-fg sm:px-5"
+          className="flex items-center gap-2 px-4 py-3 text-sm text-muted transition-colors hover:bg-sunken hover:text-fg sm:px-5"
         >
           <Icon name="location" size={15} className="shrink-0 text-accent-ink" />
           <span className="min-w-0 flex-1 truncate">{place.name}</span>

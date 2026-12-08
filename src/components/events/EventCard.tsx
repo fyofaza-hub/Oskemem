@@ -36,21 +36,21 @@ export function EventCard({ event, onOpen, variant = "default" }: EventCardProps
 
   if (variant === "row") {
     return (
-      <article className="group relative flex min-w-0 items-center gap-3.5 rounded-2xl border border-line bg-surface p-3 transition-colors hover:border-line-strong">
+      <article className="card card-interactive relative flex min-w-0 items-center gap-3.5 p-3">
         <button
           type="button"
           onClick={() => onOpen(event)}
           className="absolute inset-0 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           aria-label={tr("Открыть событие") + ": " + event.title}
         />
-        <div className="pointer-events-none flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl bg-accent-soft text-accent-ink">
-          <span className="font-display text-xl font-semibold leading-none">{date.day}</span>
+        <div className="pointer-events-none flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl bg-accent-soft font-mono text-accent-ink">
+          <span className="text-xl font-medium leading-none">{date.day}</span>
           <span className="mt-1 text-[12px] font-medium leading-none">{date.month}</span>
         </div>
         <div className="pointer-events-none min-w-0 flex-1">
           <p className="line-clamp-2 text-sm font-semibold leading-snug text-fg">{event.title}</p>
           <p className="mt-0.5 truncate text-meta text-muted">
-            {date.weekday}, {formatEventRange(event.dateISO, event.endTime)} · {placeName}
+            <time dateTime={event.dateISO}>{date.weekday}, {formatEventRange(event.dateISO, event.endTime)}</time> · {placeName}
           </p>
         </div>
         <IconButton
@@ -70,14 +70,14 @@ export function EventCard({ event, onOpen, variant = "default" }: EventCardProps
       <button
         type="button"
         onClick={() => onOpen(event)}
-        className="absolute inset-0 z-0 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="absolute inset-0 z-0 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
         aria-label={tr("Открыть событие") + ": " + event.title}
       />
-      <div className="pointer-events-none relative aspect-[16/9] overflow-hidden bg-sunken">
+      <div className="card-media pointer-events-none">
         <img
           src={event.image}
           alt=""
-          className="h-full w-full object-cover transition-transform duration-700 ease-smooth group-hover:scale-[1.03]"
+          className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]"
           loading="lazy"
         />
         <span className="badge absolute left-3 top-3 bg-surface/95 text-fg shadow-card">
@@ -94,22 +94,20 @@ export function EventCard({ event, onOpen, variant = "default" }: EventCardProps
         />
       </div>
 
-      <div className="pointer-events-none relative z-0 flex flex-1 flex-col gap-2 p-4">
+      <div className="card-body pointer-events-none relative z-0">
+        <h3 className="card-title">{event.title}</h3>
         <p className="flex items-center gap-1.5 text-meta text-muted">
           <Icon name="clock" size={14} />
-          {formatWeekday(event.dateISO)}, {formatEventRange(event.dateISO, event.endTime)}
+          <time dateTime={event.dateISO}>{formatWeekday(event.dateISO)}, {formatEventRange(event.dateISO, event.endTime)}</time>
         </p>
-        <h3 className="font-display text-[17px] font-semibold leading-snug tracking-[-0.01em] text-fg">
-          {event.title}
-        </h3>
         <p className="flex items-center gap-1.5 text-sm text-muted">
           <Icon name="location" size={14} className="shrink-0" />
           <span className="truncate">{placeName}</span>
         </p>
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-line pt-3">
+        <div className="mt-auto flex items-center justify-between gap-3 pt-3">
           <span className="flex min-w-0 items-center gap-1.5 text-meta text-muted">
             <Icon name="ticket" size={14} className="shrink-0" />
-            <span className="truncate">{event.priceLabel}</span>
+            <span className="truncate font-mono">{event.priceLabel}</span>
           </span>
           <CategoryLabel category={event.category} />
         </div>
@@ -121,7 +119,7 @@ export function EventCard({ event, onOpen, variant = "default" }: EventCardProps
 export function EventCardSkeleton() {
   return (
     <div className="card overflow-hidden">
-      <div className="skeleton aspect-[16/9] rounded-none" />
+      <div className="card-media skeleton rounded-xl" />
       <div className="space-y-3 p-4">
         <div className="skeleton h-3 w-2/5" />
         <div className="skeleton h-4 w-4/5" />

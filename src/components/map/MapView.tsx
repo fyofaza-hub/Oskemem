@@ -5,12 +5,15 @@ import { cn } from "@/lib/utils";
 import { tr } from "@/i18n/runtime";
 import { IconButton } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/Bits";
+import { categoryIconNames } from "@/components/ui/Category";
+import { iconMarkup } from "@/components/ui/Icon";
+import type { CategoryId } from "@/types";
 
 export interface MapMarker {
   id: string;
   name: string;
   coords: [number, number];
-  category?: string;
+  category?: CategoryId;
 }
 
 interface MapViewProps {
@@ -25,6 +28,7 @@ interface MapViewProps {
   fitToMarkers?: boolean;
   showLocate?: boolean;
   interactive?: boolean;
+  scrollWheelZoom?: boolean;
   onReady?: (map: L.Map) => void;
   onMapClick?: (coords: [number, number]) => void;
   pickMarker?: { coords: [number, number]; label?: string } | null;
@@ -44,7 +48,7 @@ const markerIcon = (
   index: number | null,
   active: boolean,
   name: string,
-  options: { category?: string; position: "single" | "first" | "middle" | "last" } = { position: "single" },
+  options: { category?: CategoryId; position: "single" | "first" | "middle" | "last" } = { position: "single" },
 ) => {
   if (index !== null) {
     const extra =
@@ -57,10 +61,12 @@ const markerIcon = (
   }
   const pinColor = options.category ? categoryColor(options.category) : null;
   const style = pinColor ? ` style="--pin-accent: ${pinColor}"` : "";
+  const glyphName = options.category ? categoryIconNames[options.category] : undefined;
+  const glyph = iconMarkup(glyphName ?? "location", 12);
   return {
-    html: `<div class="oc-pin${active ? " is-active" : ""}" title="${escapeHtml(name)}"${style}></div>`,
-    size: [20, 20] as [number, number],
-    anchor: [10, 10] as [number, number],
+    html: `<div class="oc-pin${active ? " is-active" : ""}" title="${escapeHtml(name)}"${style}>${glyph}</div>`,
+    size: [22, 22] as [number, number],
+    anchor: [11, 11] as [number, number],
   };
 };
 
@@ -97,6 +103,7 @@ export function MapView({
   fitToMarkers = true,
   showLocate = true,
   interactive = true,
+  scrollWheelZoom = interactive,
   onReady,
   onMapClick,
   pickMarker,
@@ -147,7 +154,7 @@ export function MapView({
         maxBounds: L.latLngBounds([49.6, 82.2], [50.25, 83.1]),
         maxBoundsViscosity: 0.9,
         dragging: interactive,
-        scrollWheelZoom: interactive,
+        scrollWheelZoom: interactive && scrollWheelZoom,
         doubleClickZoom: interactive,
         boxZoom: interactive,
         keyboard: interactive,
@@ -184,7 +191,13 @@ export function MapView({
           map.attributionControl.addAttribution(fallbackAttribution);
         }
       });
-      L.control.zoom({ position: "bottomright" }).addTo(map);
+      L.control.zoom({
+        position: "bottomright",
+        zoomInText: iconMarkup("plus", 16),
+        zoomOutText: iconMarkup("minus", 16),
+        zoomInTitle: tr("Приблизить карту"),
+        zoomOutTitle: tr("Отдалить карту"),
+      }).addTo(map);
 
       routeLayerRef.current = L.layerGroup().addTo(map);
       markerLayerRef.current = L.layerGroup().addTo(map);
@@ -263,10 +276,8 @@ export function MapView({
     layer.clearLayers();
     const points = routeRef.current;
     if (points && points.length > 1) {
-      const dark = document.documentElement.dataset.theme !== "light";
-      // Тёмная тема: линия читается светлым графитом; светлая — чернильно-синий.
       L.polyline(points, {
-        color: dark ? "#050810" : "#0F172A",
+        color: "rgb(var(--scrim))",
         weight: 6,
         opacity: 0.2,
         lineCap: "round",

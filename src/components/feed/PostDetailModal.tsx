@@ -83,7 +83,7 @@ export function PostDetailModal({ post, onClose }: PostDetailModalProps) {
             <p className="truncate text-sm font-semibold text-fg">{author?.name ?? tr("Гость")}</p>
             <p className="text-meta text-muted">
               {author ? `@${author.username} · ` : ""}
-              {timeAgo(post.createdAt)}
+              <time dateTime={post.createdAt}>{timeAgo(post.createdAt)}</time>
             </p>
           </div>
         </header>
@@ -110,7 +110,7 @@ export function PostDetailModal({ post, onClose }: PostDetailModalProps) {
           </Link>
         ) : null}
 
-        <div className="flex flex-wrap items-center gap-2 border-y border-line py-3">
+        <div className="flex flex-wrap items-center gap-2 py-3">
           <Button
             variant="secondary"
             size="sm"
@@ -137,7 +137,7 @@ export function PostDetailModal({ post, onClose }: PostDetailModalProps) {
         </div>
 
         <section className="space-y-4">
-          <h3 className="font-display text-lg font-semibold text-fg">
+          <h3 className="text-lg font-semibold text-fg">
             {tr("Комментарии")} <span className="tabular-nums text-muted">{post.comments.length}</span>
           </h3>
 
@@ -151,7 +151,7 @@ export function PostDetailModal({ post, onClose }: PostDetailModalProps) {
                     <div className="min-w-0 flex-1 rounded-2xl rounded-tl-md bg-sunken px-3.5 py-2.5">
                       <div className="flex flex-wrap items-center gap-x-2">
                         <span className="text-sm font-semibold text-fg">{commentAuthor?.name ?? tr("Гость")}</span>
-                        <span className="text-meta text-muted">{timeAgo(item.createdAt)}</span>
+                        <time dateTime={item.createdAt} className="text-meta text-muted">{timeAgo(item.createdAt)}</time>
                       </div>
                       <p className="mt-1 text-sm leading-relaxed text-fg/90">{item.text}</p>
                     </div>

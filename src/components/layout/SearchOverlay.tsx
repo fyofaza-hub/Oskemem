@@ -1,3 +1,4 @@
+import { SearchField } from "@/components/search/SearchField";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
@@ -5,20 +6,18 @@ import { useApp } from "@/context/AppContext";
 import {
   formatDateShort,
   normalize,
-  pluralizeEvents,
-  pluralizePlaces,
-  pluralizeRoutes,
   pluralizeStops,
 } from "@/lib/utils";
 import { tr } from "@/i18n/runtime";
 import { Button, IconButton } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { Input } from "@/components/ui/Field";
 import { categoryMap } from "@/data/categories";
+import { VoiceSearchButton } from "@/components/search/VoiceSearch";
 
 interface SearchOverlayProps {
   open: boolean;
   onClose: () => void;
+  onVoice: () => void;
 }
 
 const suggestions = [tr("набережная"), tr("музей"), tr("кофе"), tr("парк"), tr("театр")];
@@ -41,7 +40,7 @@ function ResultRow({
 }: {
   thumb: ReactNode;
   title: string;
-  meta: string;
+  meta: ReactNode;
   onClick: () => void;
   children?: ReactNode;
 }) {
@@ -62,7 +61,7 @@ function ResultRow({
   );
 }
 
-export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
+export function SearchOverlay({ open, onClose, onVoice }: SearchOverlayProps) {
   const { events, routes, getUser, places } = useApp();
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -77,6 +76,7 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
     if (!open) return;
     setQuery("");
     const previousOverflow = document.body.style.overflow;
+    const returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     document.body.style.overflow = "hidden";
     const frame = window.requestAnimationFrame(() => inputRef.current?.focus());
     const onKey = (event: KeyboardEvent) => {
@@ -87,6 +87,7 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
       window.cancelAnimationFrame(frame);
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = previousOverflow;
+      returnFocus?.focus({ preventScroll: true });
     };
   }, [open]);
 
@@ -147,25 +148,23 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-10 flex h-full w-full max-w-2xl flex-col overflow-hidden bg-surface sm:h-auto sm:max-h-[72vh] sm:rounded-2xl sm:border sm:border-line sm:shadow-raised"
           >
-            <div className="flex items-center gap-2 border-b border-line p-3 sm:p-4">
-              <Input
-                ref={inputRef}
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder={tr("Место, событие, маршрут или настроение")}
-                leadingIcon="search"
-                wrapperClassName="flex-1"
-                className="h-12 border-transparent bg-sunken pl-11 text-base hover:border-transparent focus:border-accent"
-                autoComplete="off"
-                aria-label={tr("Поиск по городу")}
-              />
-              <IconButton icon="close" label={tr("Закрыть поиск")} onClick={onClose} />
+            <div className="app-safe-top">
+              <div className="flex items-center gap-2 p-3 sm:p-4">
+                <SearchField
+                  ref={inputRef}
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  wrapperClassName="min-w-0 flex-1"
+                  aria-label={tr("Поиск по городу")}
+                />
+                <VoiceSearchButton onClick={onVoice} />
+                <IconButton icon="close" label={tr("Закрыть поиск")} onClick={onClose} />
+              </div>
             </div>
 
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2 sm:p-3">
               {!normalized ? (
-                <div className="px-3 pb-4 pt-3">
-                  <p className="mb-3 text-meta font-medium text-muted">{tr("Быстрый старт")}</p>
+                <div className="px-3 pb-4">
                   <div className="flex flex-wrap gap-2">
                     {suggestions.map((item) => (
                       <button
@@ -201,7 +200,9 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                     <ResultRow
                       key={event.id}
                       title={event.title}
-                      meta={`${formatDateShort(event.dateISO)} · ${categoryMap[event.category].shortLabel}`}
+                      meta={
+                        <><time dateTime={event.dateISO}>{formatDateShort(event.dateISO)}</time> · {categoryMap[event.category].shortLabel}</>
+                      }
                       onClick={() => go(`/events?event=${event.id}`)}
                       thumb={
                         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent-ink">
@@ -229,7 +230,7 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
 
               {normalized && !hasResults ? (
                 <div className="px-4 py-12 text-center">
-                  <p className="font-display text-lg font-semibold text-fg">{tr("Ничего не нашлось")}</p>
+                  <p className="text-lg font-semibold text-fg">{tr("Ничего не нашлось")}</p>
                   <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-muted">
                     {tr("Попробуйте «набережная», «кофе» или «музей». Или откройте весь гид и посмотрите подборку.")}
                   </p>
@@ -240,12 +241,6 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
               ) : null}
             </div>
 
-            <div className="hidden items-center justify-between border-t border-line px-5 py-3 text-meta text-muted sm:flex">
-              <span>
-                {pluralizePlaces(places.length)} · {pluralizeEvents(events.length)} · {pluralizeRoutes(routes.length)}
-              </span>
-              <span className="kbd">Esc</span>
-            </div>
           </motion.div>
         </div>
       ) : null}

@@ -838,27 +838,30 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (!placeMap[placeId]) return "exists";
       if (state.draft?.stops.some((stop) => stop.placeId === placeId)) return "exists";
       const place = placeMap[placeId];
-      const existing = state.draft;
-      const baseTime = existing?.stops.length
-        ? addMinutes(existing.stops[existing.stops.length - 1].time, 60)
-        : "14:00";
-      const draft: RouteDraft = existing
-        ? {
-            ...existing,
-            categories: Array.from(
-              new Set([...existing.categories, place.category]),
-            ) as CategoryId[],
-            stops: [...existing.stops, { placeId, time: baseTime, note: "" }],
-          }
-        : {
-            title: tr("Мой маршрут"),
-            description: "",
-            categories: [place.category],
-            stops: [{ placeId, time: "14:00", note: "" }],
-            cover: place.image,
-            startTime: "14:00",
-          };
-      setState((prev) => ({ ...prev, draft }));
+      setState((prev) => {
+        const existing = prev.draft;
+        if (prev.currentUserId !== state.currentUserId || existing?.stops.some((stop) => stop.placeId === placeId)) return prev;
+        const baseTime = existing?.stops.length
+          ? addMinutes(existing.stops[existing.stops.length - 1].time, 60)
+          : "14:00";
+        const draft: RouteDraft = existing
+          ? {
+              ...existing,
+              categories: Array.from(
+                new Set([...existing.categories, place.category]),
+              ) as CategoryId[],
+              stops: [...existing.stops, { placeId, time: baseTime, note: "" }],
+            }
+          : {
+              title: tr("Мой маршрут"),
+              description: "",
+              categories: [place.category],
+              stops: [{ placeId, time: "14:00", note: "" }],
+              cover: place.image,
+              startTime: "14:00",
+            };
+        return { ...prev, draft };
+      });
       return "added";
     },
     [state.currentUserId, state.draft, placeMap],

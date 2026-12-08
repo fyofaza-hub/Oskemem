@@ -1,3 +1,4 @@
+import { SearchField } from "@/components/search/SearchField";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import type { CategoryId, Place, Route } from "@/types";
@@ -15,7 +16,7 @@ import { MapView } from "@/components/map/MapView";
 import { CategoryIcon } from "@/components/ui/Category";
 import { Button, ButtonLink, IconButton } from "@/components/ui/Button";
 import { EmptyState, PageHeader } from "@/components/ui/Bits";
-import { Input, Select } from "@/components/ui/Field";
+import { Select } from "@/components/ui/Field";
 import { Icon } from "@/components/ui/Icon";
 
 export function MapPage() {
@@ -215,15 +216,13 @@ export function MapPage() {
 
       <div className="card mt-6 overflow-hidden">
         <div className="grid min-w-0 lg:grid-cols-[360px_minmax(0,1fr)]">
-          <aside className="order-2 flex min-w-0 flex-col border-t border-line lg:order-1 lg:h-[calc(100svh-190px)] lg:min-h-[600px] lg:max-h-[820px] lg:border-r lg:border-t-0">
+          <aside className="order-2 flex min-w-0 flex-col lg:order-1 lg:h-[calc(100svh-190px)] lg:min-h-[600px] lg:max-h-[820px]">
             {mode === "places" ? (
               <>
-                <div className="border-b border-line p-3.5">
-                  <Input
+                <div className="p-3.5">
+                  <SearchField
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
-                    placeholder={tr("Найти на карте…")}
-                    leadingIcon="search"
                     className="pr-11"
                     aria-label={tr("Поиск мест на карте")}
                     trailing={
@@ -352,7 +351,7 @@ export function MapPage() {
               </>
             ) : (
               <div className="flex min-h-0 flex-1 flex-col">
-                <div className="border-b border-line p-4">
+                <div className="p-4">
                   <label className="field-label" htmlFor="map-route">
                     {tr("Готовый маршрут")}
                   </label>
@@ -371,7 +370,7 @@ export function MapPage() {
 
                 {activeRoute ? (
                   <>
-                    <div className="border-b border-line px-4 py-3.5">
+                    <div className="px-4 py-3.5">
                       <h2 className="font-display text-lg font-semibold text-fg">{activeRoute.title}</h2>
                       <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-muted">
                         {activeRoute.description}
@@ -398,9 +397,6 @@ export function MapPage() {
                           >
                             <span className="relative mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent-soft text-meta font-semibold text-accent-ink">
                               {index + 1}
-                              {index < activeRoute.stops.length - 1 ? (
-                                <span className="absolute left-1/2 top-[30px] h-8 w-px -translate-x-1/2 border-l border-dashed border-line-strong" />
-                              ) : null}
                             </span>
                             <span className="min-w-0 flex-1">
                               <span className="flex items-center gap-2">
@@ -415,7 +411,7 @@ export function MapPage() {
                         );
                       })}
                     </div>
-                    <div className="border-t border-line p-3">
+                    <div className="p-3">
                       <ButtonLink
                         to={`/routes/${activeRoute.id}`}
                         variant="secondary"
@@ -432,13 +428,12 @@ export function MapPage() {
                     <EmptyState
                       icon="routes"
                       title={tr("Выберите маршрут")}
-                      description={tr("Линия маршрута появится на карте.")}
                       className="border-0 bg-transparent px-2 py-6"
                     />
                   </div>
                 )}
 
-                <div className="mt-auto border-t border-line p-3">
+                <div className="mt-auto p-3">
                   <button
                     type="button"
                     onClick={() => setMode("places")}
@@ -496,11 +491,8 @@ export function MapPage() {
                 />
               )}
 
-              <div className="pointer-events-none absolute left-3 top-3 z-[65] flex items-center gap-2 rounded-full border border-line bg-surface/95 px-3 py-1.5 shadow-card backdrop-blur-md">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                <span className="text-meta font-medium text-fg">
-                  {mode === "routes" ? activeRoute?.title : `${filtered.length} ${tr("мест")} · ${tr("Өскемен")}`}
-                </span>
+              <div className="pointer-events-none absolute left-3 top-3 z-[65] rounded-xl bg-surface px-3 py-1.5 text-meta font-medium text-fg shadow-card">
+                {mode === "routes" ? activeRoute?.title : `${filtered.length} ${tr("мест")} · ${tr("Өскемен")}`}
               </div>
 
               {mode === "places" ? (
@@ -558,7 +550,7 @@ export function MapPage() {
                       />
                       <div className="min-w-0 flex-1 py-0.5">
                         <p className="text-meta text-muted">{categoryMap[activePlace.category].shortLabel}</p>
-                        <p className="mt-1 truncate font-display text-[15px] font-semibold text-fg">
+                        <p className="mt-1 truncate text-[15px] font-semibold text-fg">
                           {activePlace.name}
                         </p>
                         <p className="mt-1 truncate text-meta text-muted">{activePlace.address}</p>
